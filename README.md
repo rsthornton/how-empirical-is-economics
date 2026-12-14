@@ -10,6 +10,8 @@ This extends Angrist, Azoulay, Ellison, Hill and Lu (2017), who measured the sam
 
 ## Findings
 
+The styles sort articles by how they make their case. **Empirical** means the article's own statistical analysis of data; **theoretical** means a formal, mathematical model; **econometric** means new statistical method. Articles that argue in prose, whether verbal theory (Coase's "The Nature of the Firm") or description of facts without statistics, are **discursive (essays)**. The headline leaves them out; the settings count them as theory, or split them by kind.
+
 1. **Empirical work is now about two thirds of published economics research.** Across the 67 journals with articles from 1980, the empirical share of research articles (theory, empirical and econometric methods; essays left out) rose from 40% in the 1980s to 67% in 2021 to 2026. In the eight core journals it rose from 37% to 72%.
 
    | Years | 67-journal panel | Eight core journals |
@@ -28,7 +30,7 @@ This extends Angrist, Azoulay, Ellison, Hill and Lu (2017), who measured the sam
 
 4. **Before about 1990 the series runs low.** In 1963, 1973 and 1983 it sits 6 to 18 points below Hamermesh's counts, and with Angrist et al.'s choices it starts below their stated levels. Neither a broader definition of empirical nor the title-only correction closed that gap. Tests rule out short pieces and the essay category as causes; a stronger model (Claude Opus) closes about half the gap, and labels from the title alone explain part of it in some years. Labels calibrated to Opus are reported as a setting and drawn as the shaded range in the figure; the headline labels were not changed to fit. The tests and what remains unexplained are in METHODS, Limits.
 
-5. **Before 1960 most of what the core journals published was essays,** that is, argument with neither a formal model nor data analysis: 96% of research articles in 1900 to 1919 and 62% in 1940 to 1959 (fewer by a stronger model's reading, 78% in 1900 to 1919). The share of empirical work among the rest rests on few articles and differs widely between readers, so the figure starts in 1950.
+5. **Before 1960 most of what the core journals published was prose (essays),** that is, argument with neither a formal model nor statistical analysis: 96% of research articles in 1900 to 1919 and 62% in 1940 to 1959 (fewer by a stronger model's reading, 78% in 1900 to 1919). Split by kind, early prose is mostly policy, history and method (about 55% to 60%), with descriptive empirical work (13% to 21%) and verbal theory (13% to 24%) in roughly equal measure, so counting them as empirical and theory moves the empirical share by at most 5 points. The share of empirical work among the rest rests on few articles and differs widely between readers, so Figure 1 starts in 1950.
 
 ## Figures
 
@@ -36,7 +38,7 @@ Every figure is rebuilt from the committed data by `scripts/rebuild.sh` (vector 
 
 ![The mix of research styles](results/figures/fig2_composition.png)
 
-*Figure 2. The mix of research styles among research articles. (a) Eight core journals, 1905 to 2024: essays give way first to theory, from the 1930s, and then to empirical work. (b) The 67-journal panel from 1982.*
+*Figure 2. The mix of research styles among research articles, with prose (discursive) work split by kind: descriptive work in light orange beside the empirical, verbal theory in light blue beside the theoretical, and other prose (policy, history, method, surveys) in yellow. (a) Eight core journals, 1905 to 2024: prose gives way first to formal theory, from the 1930s, and then to statistical empirical work; descriptive prose fades by 1970. (b) The 67-journal panel from 1982.*
 
 ![Judgement calls](results/figures/fig3_settings.png)
 
@@ -73,7 +75,7 @@ Empirical share of research articles, percent; in brackets, the change from the 
 
 What the rows say:
 - **Definition.** Requiring data analysis to be the main contribution (narrow) costs 2 to 4 points. Counting every paper that builds a formal model and fits it to data as theory (data-only) costs 12 to 15 points at every date: about 12% of research articles since 1980 do both. It is the largest single choice, and it shifts the level without changing the rise.
-- **Essays.** Counting essays as theory, as Angrist et al. did, lowers the early shares most, because essays were common then.
+- **Essays (prose).** Counting all essays as theory, as Angrist et al. did, lowers the early shares most, because essays were common then. Splitting them by kind instead (verbal theory as theory, descriptive work as empirical, the rest out) changes the panel by at most 1 point: the two kinds are about equally common.
 - **Works without an abstract.** Keeping only works with an abstract raises the 1980s share by 10 points. Abstracts are missing mostly in 23 journals, largely Elsevier's, before 2016, and those journals are less empirical (labelled 32% empirical in 1980 to 2015, against 58% in the other journals), so this subset is not representative. The title-only correction adds 2 to 3 points.
 - **Weights.** Weighting journals by Angrist et al.'s importance weights lowers the 1980s and raises 2010 to 2015: the journals with the largest weights were less empirical than the average journal in the 1980s and more empirical by 2010 to 2015.
 - **Model.** Calibrating the labels before 1990 to a stronger model (Claude Opus 5.5, read on a random sample of 2,000 works) raises the 1980s panel by 3 points and the core journals by 9 to 15 points in 1940 to 1979 (to 46% and 41%, with 95% intervals of 36% to 55% and 36% to 46% from the sample's size). Opus reads more early work as empirical and less as essay. Intervals in METHODS. This row has no title-only correction after 1990, hence the small drops there.

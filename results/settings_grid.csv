@@ -3,6 +3,7 @@ baseline,True,40.0,43.9,46.6,57.4,67.3,27.3
 definition=narrow,False,38.3,41.2,44.7,53.7,63.9,25.7
 definition=data-only,False,25.8,29.4,34.7,43.8,52.5,26.7
 essays=theory,True,32.2,36.9,42.5,53.9,64.5,32.3
+essays=kinds,True,40.8,44.4,46.8,57.4,67.2,26.4
 correction=off,False,38.4,41.4,45.1,54.5,65.3,26.9
 weights=angrist,True,32.1,42.6,48.0,61.3,66.1,34.0
 rules=off,True,39.3,43.5,46.6,57.3,67.3,28.0

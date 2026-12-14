@@ -92,32 +92,40 @@ def fig1(D):
 
 def fig2(D):
     fig, axes = plt.subplots(1, 2, figsize=(7, 3.0), gridspec_kw=dict(width_ratios=[1.7, 1], wspace=0.08), sharey=True)
-    order = ["empirical", "econometric", "theoretical", "essay"]
-    names = {"empirical": "Empirical", "econometric": "Econometric", "theoretical": "Theoretical", "essay": "Essay"}
+    order = ["descriptive", "empirical", "econometric", "theoretical", "verbal", "essay"]
+    names = {"descriptive": "Descriptive", "empirical": "Empirical", "econometric": "Econometric", "theoretical": "Theoretical",
+             "verbal": "Verbal theory", "essay": "Other prose"}
+    col = dict(STYLE_COL, descriptive="#f9b48f", verbal="#9dc8f7", essay=STYLE_COL["essay"])
+    part = {"descriptive": lambda m: m["_descriptive"], "empirical": lambda m: m["empirical"] - m["_descriptive"],
+            "econometric": lambda m: m["econometric"], "theoretical": lambda m: m["theoretical"] - m["_verbal"],
+            "verbal": lambda m: m["_verbal"], "essay": lambda m: m["essay"]}
     for ax, (name, start, lab) in zip(axes, (("core8", 1905, "a  Eight core journals"), ("panel", 1982, "b  67-journal panel"))):
-        rows = compute(D, dict(journals=name), "year")
+        rows = compute(D, dict(journals=name, essays="kinds"), "year")
         xs = None; ys = []
         for st in order:
-            x, y = smooth(rows, lambda r, st=st: r["mix"][st], start=start, end=2024)
+            x, y = smooth(rows, lambda r, st=st: part[st](r["mix"]), start=start, end=2024)
             xs = x; ys.append(y)
-        ax.stackplot(xs, ys, colors=[STYLE_COL[s] for s in order], alpha=0.9, edgecolor=SURF, linewidth=1.0)
+        ax.stackplot(xs, ys, colors=[col[s] for s in order], alpha=0.9, edgecolor=SURF, linewidth=1.0)
         ax.set_xlim(xs[0], xs[-1]); ax.set_ylim(0, 100)
         ax.set_title(lab, loc="left", color=INK, fontweight="bold", pad=4)
         ax.spines["left"].set_visible(name == "core8")
         if name == "core8":
             ax.set_ylabel("Share of research articles (%)")
             ax.set_xticks(range(1910, 2021, 20))
-            cum = 0; i = xs.index(1960)
-            for st, y in zip(order, ys):
-                if y[i] > 6: ax.text(1960, cum + y[i] / 2, names[st], color=SURF if st != "essay" else INK, fontsize=7.5, ha="center", va="center", fontweight="bold")
-                cum += y[i]
+            where = {"descriptive": 1925, "essay": 1925, "verbal": 1939, "theoretical": 1990, "empirical": 1985, "econometric": 1996}
+            for st, at in where.items():  # each label where its band is wide
+                i = xs.index(at); k = order.index(st)
+                ax.text(at, sum(y[i] for y in ys[:k]) + ys[k][i] / 2, names[st], fontsize=7, ha="center", va="center", fontweight="bold",
+                        color=SURF if st in ("empirical", "theoretical", "econometric") else INK)
         else:
             ax.tick_params(axis="y", length=0); ax.set_xticks(range(1985, 2026, 10))
-            cum = 0; i = xs.index(2005)
+            cum = 0; i = xs.index(1990)
             for st, y in zip(order, ys):
-                ax.text(2005, cum + y[i] / 2, names[st], color=SURF if st != "essay" else INK, fontsize=7.5, ha="center", va="center", fontweight="bold")
+                if y[i] > 4:
+                    ax.text(1990, cum + y[i] / 2, names[st], color=SURF if st in ("empirical", "theoretical", "econometric") else INK,
+                            fontsize=7, ha="center", va="center", fontweight="bold")
                 cum += y[i]
-    fig.text(0.5, -0.03, "Five-year centred means. Not-research items left out; works without an abstract corrected for title-only labels.",
+    fig.text(0.5, -0.03, "Five-year centred means. Prose (discursive) work split by kind; not-research items left out; works without an abstract corrected for title-only labels.",
              ha="center", fontsize=6.8, color=INK2)
     save(fig, "fig2_composition")
 
@@ -129,7 +137,8 @@ def fig3():
              "correction=off": "No title-only correction", "weights=angrist": "Journals weighted (Angrist et al.)",
              "rules=off": "No not-research rules", "sample=abstract-only": "Only works with an abstract",
              "journals=core8": "Eight core journals only", "pp=in": "AER Papers and Proceedings kept",
-             "model=opus-calibrated": "Calibrated to Claude Opus 5.5 before 1990"}
+             "model=opus-calibrated": "Calibrated to Claude Opus 5.5 before 1990",
+             "essays=kinds": "Prose split: verbal theory, descriptive empirical"}
     rows = [r for r in rows if r["change"] in names] + [r for r in rows if r["change"].startswith("correction=off, essays")]
     fig, ax = plt.subplots(figsize=(5.6, 3.5))
     n = len(rows); base = rows[0]

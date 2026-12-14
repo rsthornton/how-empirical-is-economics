@@ -12,7 +12,7 @@ from lib import RESULTS
 from shares import BASELINE, CHOICES, compute, corrected, load
 
 COLS = ["1980-1989", "1990-1999", "2000-2009", "2010-2015", "2021-2026"]
-WHY = dict(definition="what counts as empirical", essays="where essays go", correction="title-only correction",
+WHY = dict(definition="what counts as empirical", essays="where discursive works (essays) go", correction="title-only correction",
            weights="journal weights", rules="not-research rules", sample="works without an abstract",
            journals="journal set", pp="AER Papers and Proceedings", model="which model's reading, before 1990")
 

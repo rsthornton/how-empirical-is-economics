@@ -1,0 +1,83 @@
+{
+  "n_essays": 29351,
+  "n_labelled": 29351,
+  "kinds_by_period": {
+    "1900-1939": {
+      "n": 4059,
+      "verbal_theory": 0.133,
+      "descriptive_empirical": 0.214,
+      "survey": 0.04,
+      "policy_history_method": 0.613
+    },
+    "1940-1959": {
+      "n": 2490,
+      "verbal_theory": 0.21,
+      "descriptive_empirical": 0.163,
+      "survey": 0.067,
+      "policy_history_method": 0.56
+    },
+    "1960-1979": {
+      "n": 2216,
+      "verbal_theory": 0.241,
+      "descriptive_empirical": 0.125,
+      "survey": 0.11,
+      "policy_history_method": 0.524
+    },
+    "1980-1999": {
+      "n": 11481,
+      "verbal_theory": 0.168,
+      "descriptive_empirical": 0.157,
+      "survey": 0.145,
+      "policy_history_method": 0.53
+    },
+    "2000-2026": {
+      "n": 9105,
+      "verbal_theory": 0.152,
+      "descriptive_empirical": 0.166,
+      "survey": 0.226,
+      "policy_history_method": 0.456
+    }
+  },
+  "opus_check": {
+    "n": 450,
+    "agreement": 0.72,
+    "haiku": {
+      "policy_history_method": 269,
+      "verbal_theory": 68,
+      "survey": 45,
+      "descriptive_empirical": 68
+    },
+    "opus": {
+      "descriptive_empirical": 118,
+      "policy_history_method": 210,
+      "verbal_theory": 82,
+      "survey": 40
+    },
+    "confusion": [
+      [
+        "haiku policy_history_method / opus descriptive_empirical",
+        47
+      ],
+      [
+        "haiku policy_history_method / opus verbal_theory",
+        24
+      ],
+      [
+        "haiku survey / opus policy_history_method",
+        10
+      ],
+      [
+        "haiku policy_history_method / opus survey",
+        9
+      ],
+      [
+        "haiku verbal_theory / opus policy_history_method",
+        7
+      ],
+      [
+        "haiku verbal_theory / opus descriptive_empirical",
+        7
+      ]
+    ]
+  }
+}

@@ -18,17 +18,17 @@ What share of published economics research is empirical rather than theoretical,
 
 ## Labels
 
-**Styles.** Each work gets one of five:
+**Styles.** The styles sort works by how they make their case, not by what they are about. "Empirical" here means quantitative: the work's own statistical analysis of data. "Theoretical" means formal: a mathematical model. Work that argues in prose, whether it builds a theory in words or describes facts without statistical analysis, is a third form, called discursive (essay); its kinds are split out below. Each work gets one of five:
 
 | Style | Meaning |
 |---|---|
 | empirical | its own substantive statistical or econometric analysis of real-world data, including experiments, even when it also builds a formal model |
 | theoretical | proofs, formal models, derivations, calibrated or simulated models that are not estimated; no substantive analysis of data |
 | econometric | new estimators, tests or asymptotic theory, without a main substantive application |
-| essay | a research article with neither a formal model nor data analysis: policy argument, verbal theory, surveys, history in prose |
+| discursive (essay) | a research article with neither a formal model nor its own statistical analysis: verbal theory, description of facts, surveys, policy, history in prose |
 | not_research | book reviews, obituaries, front matter, announcements, minutes, lists, errata, short comments and replies |
 
-The first three are Angrist et al.'s styles. Essay is added because many articles before 1980 are neither theory nor data, and forcing them into one of the three moves the early shares. Not_research removes items that are not articles at all.
+The first three are Angrist et al.'s styles. The discursive style is added because many articles before 1980 are neither formal nor statistical, and forcing them into one of the three moves the early shares. Coase's "The Nature of the Firm" (1937) is the standard case: theory, but in words, so discursive here. The label is in the data as `essay`. Not_research removes items that are not articles at all.
 
 **Model and prompt.** Claude Haiku 5.5 (`claude-haiku-5-5`) through the Anthropic Message Batches API, thinking off, at most 200 output tokens, one request per work. The model sees the journal, year, title, page count and abstract (or "none available"). The prompt is `scripts/prompt.txt`; its hash is stored with the batch ids, and the raw response for every work is in `data/labels_raw_v4.jsonl.gz`. The model also answers `model_and_data`: whether the work both develops a formal model and analyses real-world data.
 
@@ -39,6 +39,22 @@ The prompt was shaped on a pilot of 1,550 works (`pilot/`), none of which is in 
 **Two runs.** The first full run (v3, `scripts/prompt_v3.txt`) called a work empirical only when testing or estimating on data was its main contribution. Its shares matched Hamermesh's hand counts from 1993 but ran 6 to 19 points low before 1990. Both published benchmarks count any substantive analysis of data as empirical, so the definition was broadened before rerunning (v4, the headline), with no further tuning. The broader definition moved the early shares by under 2 points, so it was not the cause of the early gap. The v3 labels are kept as setting `definition=narrow`.
 
 Label counts in v4, AER Papers and Proceedings left out: empirical 80,357; theoretical 65,684; essay 27,973; econometric 14,224; not_research 29,576; no parsable answer 66.
+
+## Prose (discursive) works by kind
+
+"Discursive" names a form, so it holds verbal theory and descriptive empirical work alike. Every work the main run labelled essay (29,351, rule hits excluded) was labelled again by Haiku 5.5, with the same inputs, as one of four kinds (`scripts/18_essay_kinds.py`, design fixed in ANALYSIS_PLAN.md before it ran): verbal theory; descriptive empirical (measurement, compiled data, tables, case studies, institutional description, without statistical analysis); survey; policy, history or method.
+
+| Years | Verbal theory | Descriptive empirical | Survey | Policy, history or method |
+|---|---|---|---|---|
+| 1900 to 1939 | 13% | 21% | 4% | 61% |
+| 1940 to 1959 | 21% | 16% | 7% | 56% |
+| 1960 to 1979 | 24% | 13% | 11% | 52% |
+| 1980 to 1999 | 17% | 16% | 15% | 53% |
+| 2000 to 2026 | 15% | 17% | 23% | 46% |
+
+Claude Opus 5.5 labelled a random sample of 450 of them (150 in each of three periods) as a check: it agrees with Haiku on 72%, and reads more of them as descriptive empirical (26% against 15%), mostly from Haiku's policy, history or method (`results/essay_kinds.json`). The kinds are therefore less certain than the main styles, and Haiku probably undercounts descriptive work.
+
+Setting `essays=kinds` counts verbal theory as theoretical and descriptive empirical work as empirical, and leaves surveys and policy, history or method out; within each journal and period the (corrected) essay count is split in the proportions of the kinds observed there. Because the two kinds are about equally common, it moves the panel by at most 1 point and the core journals by at most 5 (1940 to 1959: 36% against 31%). Figure 2 draws the kinds.
 
 ## Measures
 

@@ -5,7 +5,10 @@ Settings (baseline first):
               broad: empirical = any substantive own analysis of data (run v4, the headline).
               narrow: the first full run (v3), empirical only when testing or estimating is the main contribution.
               data-only: v4 labels, but works that build a formal model and fit it to data count as theory.
-  essays      out | theory      essays left out of the denominator, or counted with theory (Angrist et al.)
+  essays      out | theory | kinds
+              out: discursive works (essays) left out of the denominator. theory: counted with theory (Angrist et al.).
+              kinds: split by kind (18_essay_kinds.py): verbal theory counts as theoretical, descriptive empirical
+              as empirical, surveys and policy, history or method stay out.
   correction  on | off          correct works without an abstract for title-only bias (broad definition, full sample only)
   weights     none | angrist    every article counts once, or journals weighted by Angrist et al.'s Table A2 importance
   rules       on | off          deterministic not-research rules (comments, short items, book-review titles) applied or not
@@ -24,7 +27,7 @@ STYLES = ["theoretical", "empirical", "econometric", "essay", "not_research"]
 STRATA_PERIODS = [(1900, 1979), (1980, 1999), (2000, 2015), (2016, 2026)]
 REPORT = [(1900, 1919), (1920, 1939), (1940, 1959), (1960, 1979), (1980, 1989), (1990, 1999),
           (2000, 2009), (2010, 2015), (2016, 2020), (2021, 2026)]
-CHOICES = dict(definition=["broad", "narrow", "data-only"], essays=["out", "theory"], correction=["on", "off"],
+CHOICES = dict(definition=["broad", "narrow", "data-only"], essays=["out", "theory", "kinds"], correction=["on", "off"],
                weights=["none", "angrist"], rules=["on", "off"], sample=["all", "abstract-only"],
                journals=["panel", "core8", "top3"], pp=["out", "in"], model=["haiku", "opus-calibrated"])
 BASELINE = {k: v[0] for k, v in CHOICES.items()}
@@ -87,7 +90,10 @@ def load():
             if o and L and L["model"]: mcounts[S[r["custom_id"]]][o][L["model"]] += 1  # stratum -> opus b -> haiku a
         MM = {st: {a: {b: (cb[b][a] / sum(cb[b].values()) if sum(cb[b].values()) else float(a == b)) for b in STYLES}
                    for a in STYLES} for st, cb in mcounts.items()}
-    return dict(rows=rows, v3=v3, weights=weights, scarce=scarce, stratum=stratum, M=M, counts=counts, MM=MM)
+    kinds = {}
+    if (DATA / "essay_kinds.csv").exists():
+        kinds = {r["id"]: r["kind"] for r in csv.DictReader(open(DATA / "essay_kinds.csv"))}
+    return dict(rows=rows, v3=v3, weights=weights, scarce=scarce, stratum=stratum, M=M, counts=counts, MM=MM, kinds=kinds)
 
 
 MODEL_PERIODS = [(1900, 1939), (1940, 1959), (1960, 1979), (1980, 1989)]
@@ -120,6 +126,8 @@ def compute(D, cfg, by="period"):
     seen = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))  # bucket -> journal -> style
     nab = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(collections.Counter)))
     n = collections.Counter()
+    if cfg["essays"] == "kinds" and not D["kinds"]: raise SystemExit("no essay kinds yet: run 18_essay_kinds.py")
+    kc = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))  # bucket -> journal -> kind
     for r in D["rows"]:
         y = int(r["year"])
         if cfg["journals"] == "panel" and y < 1980: continue
@@ -132,6 +140,7 @@ def compute(D, cfg, by="period"):
         if not s: continue
         b = y if by == "year" else next(f"{a}-{z}" for a, z in REPORT if a <= y <= z)
         n[b] += 1
+        if s == "essay" and r["id"] in D["kinds"]: kc[b][r["journal_id"]][D["kinds"][r["id"]]] += 1
         ruled = cfg["rules"] == "on" and r["rule"]
         ms = model_stratum(r) if calib and not ruled else None
         if ms and ms in D["MM"]:
@@ -150,12 +159,21 @@ def compute(D, cfg, by="period"):
                 MX = D["MM"].get(st[1]) if st[0] == "model" else D["M"].get(st)
                 p = unfold(o, MX) if MX else {k: o[k] / m for k in STYLES}
                 for k in STYLES: c[k] += m * p[k]
+            if cfg["essays"] == "kinds" and c["essay"]:
+                k = kc[b][j] if sum(kc[b][j].values()) else sum((kc[b][x] for x in kc[b]), collections.Counter())
+                kt = sum(k.values())
+                if kt:  # split the (corrected) essay count in the proportions of the kinds observed here
+                    e = c["essay"]
+                    c["theoretical"] += e * k["verbal_theory"] / kt
+                    c["empirical"] += e * k["descriptive_empirical"] / kt
+                    c["essay"] = e * (k["survey"] + k["policy_history_method"]) / kt
+                    c["_verbal"] = e * k["verbal_theory"] / kt; c["_descriptive"] = e * k["descriptive_empirical"] / kt
             w = D["weights"].get(j, 0.0) if cfg["weights"] == "angrist" else 1.0
-            for k in STYLES: tot[k] += w * c[k]
+            for k in c: tot[k] += w * c[k]
         research = sum(tot[k] for k in STYLES[:4]); core = research - tot["essay"]
-        denom = core if cfg["essays"] == "out" else research
+        denom = research if cfg["essays"] == "theory" else core
         out.append(dict(bucket=b, n=n[b], n_core=core, empirical=tot["empirical"] / denom if denom else math.nan,
                         essay_share=tot["essay"] / research if research else math.nan,
                         theoretical=tot["theoretical"] / denom if denom else math.nan,
-                        mix={k: tot[k] / research if research else math.nan for k in STYLES[:4]}))
+                        mix={k: tot[k] / research if research else math.nan for k in STYLES[:4] + ["_verbal", "_descriptive"]}))
     return out
