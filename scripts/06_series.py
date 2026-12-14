@@ -8,6 +8,8 @@ Out: data/labels.csv            final label per work (model, rule, final)
 import csv, gzip, json, re, collections, math
 from lib import DATA, RESULTS
 from rules import rule
+import os
+RUN = os.environ.get("RUN", "v4")
 
 STYLES = ["theoretical", "empirical", "econometric", "essay", "not_research"]
 PERIODS = [(1900, 1919), (1920, 1939), (1940, 1959), (1960, 1979), (1980, 1989), (1990, 1999),
@@ -17,14 +19,14 @@ PERIODS = [(1900, 1919), (1920, 1939), (1940, 1959), (1960, 1979), (1980, 1989),
 def parse(r):
     res = r["result"]
     if res["type"] != "succeeded":
-        return None, None
+        return None, None, None
     text = "".join(b.get("text", "") for b in res["message"]["content"] if b["type"] == "text")
     m = re.search(r"\{.*\}", text, re.S)
     try:
         j = json.loads(m.group())
-        return (j["style"] if j["style"] in STYLES else None), j.get("confidence")
+        return (j["style"] if j["style"] in STYLES else None), j.get("confidence"), j.get("model_and_data")
     except Exception:
-        return None, None
+        return None, None, None
 
 
 def shares(rows):
@@ -50,18 +52,18 @@ def main():
         for line in f:
             w = json.loads(line); titles[w["id"]] = w["title"]
     labels = {}
-    for line in gzip.open(DATA / "labels_raw.jsonl.gz", "rt"):
+    for line in gzip.open(DATA / f"labels_raw_{RUN}.jsonl.gz", "rt"):
         r = json.loads(line); labels[r["custom_id"]] = parse(r)
     rows = []
     for i, c in corpus.items():
-        model, conf = labels.get(i, (None, None))
+        model, conf, mad = labels.get(i, (None, None, None))
         pages = int(c["pages"]) if c["pages"] else None
         hit = rule(titles.get(i, ""), int(c["year"]), pages)
         final = "not_research" if hit else model
         rows.append(dict(id=i, year=int(c["year"]), journal_id=c["journal_id"], core=c["core"] == "True",
                          aer_pp=c["aer_pp"] == "True", has_abstract=c["has_abstract"] == "True",
-                         model=model or "", confidence=conf or "", rule=hit or "", final=final or ""))
-    with open(DATA / "labels.csv", "w", newline="") as f:
+                         model=model or "", confidence=conf or "", model_and_data="" if mad is None else bool(mad), rule=hit or "", final=final or ""))
+    with open(DATA / f"labels_{RUN}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     ok = [r for r in rows if r["final"] and not r["aer_pp"]]
     print(f"{len(rows)} works, {sum(1 for r in rows if not r['model'])} without a parsed model label, "
@@ -88,11 +90,11 @@ def main():
         core_w = c["theoretical"] + c["empirical"] + c["econometric"]
         by_year.append(dict(series="panel_weighted", bucket=y, n=None, empirical_headline=c["empirical"] / core_w if core_w else math.nan,
                             empirical_angrist=c["empirical"] / (core_w + c["essay"]) if core_w else math.nan))
-    for path, data in [(RESULTS / "series_by_year.csv", by_year), (RESULTS / "series_by_period.csv", by_period)]:
+    for path, data in [(RESULTS / f"series_by_year_{RUN}.csv", by_year), (RESULTS / f"series_by_period_{RUN}.csv", by_period)]:
         keys = sorted({k for d in data for k in d}, key=lambda k: (k not in ("series", "bucket", "n"), k))
         with open(path, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(data)
-    print("wrote", RESULTS / "series_by_year.csv", RESULTS / "series_by_period.csv")
+    print("wrote series for run", RUN)
 
 
 if __name__ == "__main__":

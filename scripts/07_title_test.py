@@ -7,6 +7,8 @@ with the full-run label of the same work. Same model, prompt and settings as 04_
 usage: python3 07_title_test.py submit | status | fetch | score
 """
 import csv, gzip, json, random, sys, collections
+import os
+RUN = os.environ.get("RUN", "v4")
 from lib import DATA, LOCAL, RESULTS
 import importlib
 clf = importlib.import_module("04_classify")
@@ -34,28 +36,28 @@ def submit():
             if w["id"] in ids:
                 reqs.append(clf.request(dict(w, abstract="")))
     d = json.loads(clf.call("", {"requests": reqs}))
-    json.dump({"id": d["id"], "n": len(reqs), "journals": sorted(low)}, open(LOCAL / "title_test.json", "w"))
+    json.dump({"id": d["id"], "n": len(reqs), "journals": sorted(low)}, open(LOCAL / f"title_test_{clf.RUN}.json", "w"))
     print("submitted", d["id"], len(reqs), "from", len(low), "journals")
 
 
 def status():
-    b = json.load(open(LOCAL / "title_test.json"))
+    b = json.load(open(LOCAL / f"title_test_{clf.RUN}.json"))
     d = json.loads(clf.call(f"/{b['id']}")); print(d["processing_status"], d["request_counts"])
     return d["processing_status"] == "ended"
 
 
 def fetch():
-    b = json.load(open(LOCAL / "title_test.json"))
-    with gzip.open(DATA / "title_test_raw.jsonl.gz", "wt") as out:
+    b = json.load(open(LOCAL / f"title_test_{clf.RUN}.json"))
+    with gzip.open(DATA / f"title_test_raw_{clf.RUN}.jsonl.gz", "wt") as out:
         out.write(clf.call(f"/{b['id']}/results"))
     print("fetched")
 
 
 def score():
     import re
-    full = {r["id"]: r for r in csv.DictReader(open(DATA / "labels.csv"))}
+    full = {r["id"]: r for r in csv.DictReader(open(DATA / f"labels_{RUN}.csv"))}
     pairs = []
-    for line in gzip.open(DATA / "title_test_raw.jsonl.gz", "rt"):
+    for line in gzip.open(DATA / f"title_test_raw_{clf.RUN}.jsonl.gz", "rt"):
         r = json.loads(line)
         if r["result"]["type"] != "succeeded": continue
         t = "".join(b.get("text", "") for b in r["result"]["message"]["content"] if b["type"] == "text")
@@ -71,7 +73,7 @@ def score():
     (et, nt), (ea, na) = emp(0), emp(1)
     out = dict(n=n, agreement=round(agree, 3), empirical_share_title_only=round(et, 3), empirical_share_with_abstract=round(ea, 3),
                gap_points=round(100 * (et - ea), 1), confusion=collections.Counter(f"{a}->{b}" for a, b in pairs if a != b).most_common(8))
-    json.dump(out, open(RESULTS / "title_test.json", "w"), indent=2); print(json.dumps(out, indent=2))
+    json.dump(out, open(RESULTS / f"title_test_{clf.RUN}.json", "w"), indent=2); print(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":

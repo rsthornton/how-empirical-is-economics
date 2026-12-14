@@ -8,6 +8,8 @@ a little over 60% by 2015; journal-weighted about one third in the early-mid 198
 Out: results/benchmark_hamermesh.csv
 """
 import csv, collections
+import os
+RUN = os.environ.get("RUN", "v4")
 from lib import DATA, RESULTS
 
 HAMERMESH = {  # year: (theory, theory with simulation, empirical borrowed, empirical own, experiment), percent
@@ -19,7 +21,7 @@ TOP3 = {"American Economic Review", "Journal of Political Economy", "The Quarter
 
 def main():
     ids = {j["openalex_id"] for j in csv.DictReader(open(DATA / "journals.csv")) if j["openalex_name"] in TOP3}
-    rows = [r for r in csv.DictReader(open(DATA / "labels.csv"))
+    rows = [r for r in csv.DictReader(open(DATA / f"labels_{RUN}.csv"))
             if r["journal_id"] in ids and r["aer_pp"] == "False" and r["final"] not in ("", "not_research")]
     out = []
     for y, h in HAMERMESH.items():
@@ -30,7 +32,7 @@ def main():
                         ours_empirical_essays_as_theory=round(100 * c["empirical"] / n, 1),
                         ours_empirical_essays_out=round(100 * c["empirical"] / (n - c["essay"]), 1),
                         ours_essay_share=round(100 * c["essay"] / n, 1), ours_n=n))
-    with open(RESULTS / "benchmark_hamermesh.csv", "w", newline="") as f:
+    with open(RESULTS / f"benchmark_hamermesh_{RUN}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     for o in out: print(o)
 
