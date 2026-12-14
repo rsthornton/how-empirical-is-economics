@@ -24,7 +24,7 @@ The styles sort articles by how they make their case. **Empirical** means the ar
    | 2016 to 2020 | 61% | 66% |
    | 2021 to 2026 | 67% | 72% |
 
-2. **The rise holds under every judgement call; the level does not.** Eleven alternative settings move the 1980s share from 26% to 50%, but the rise from the 1980s to the 2020s stays between 20 and 35 points. What counts as empirical, where essays go, how journals are weighted and how works without an abstract are handled each matter for the level. See [the settings table](#how-the-judgement-calls-move-the-result).
+2. **The rise holds under every judgement call; the level does not.** Twelve alternative settings move the 1980s share from 26% to 50%, but the rise from the 1980s to the 2020s stays between 20 and 35 points. What counts as empirical, where essays go, how journals are weighted and how works without an abstract are handled each matter for the level. See [the settings table](#how-the-judgement-calls-move-the-result).
 
 3. **From 1993 the labels match human counts.** Against Hamermesh's hand classification of every full-length article in AER, JPE and QJE, this study's empirical share is within 4 points in 1993, 2003, 2011 and 2024 (within 1.5 points in his exact years).
 
@@ -62,6 +62,7 @@ Each row changes one setting from the baseline (broad definition of empirical, e
 | definition=narrow † | 38 (-2) | 41 (-3) | 45 (-2) | 54 (-4) | 64 (-3) | +26 |
 | definition=data-only † | 26 (-14) | 29 (-14) | 35 (-12) | 44 (-14) | 52 (-15) | +27 |
 | essays=theory | 32 (-8) | 37 (-7) | 42 (-4) | 54 (-4) | 64 (-3) | +32 |
+| essays=kinds | 41 (+1) | 44 (0) | 47 (0) | 57 (0) | 67 (0) | +26 |
 | correction=off † | 38 (-2) | 41 (-2) | 45 (-2) | 54 (-3) | 65 (-2) | +27 |
 | weights=angrist | 32 (-8) | 43 (-1) | 48 (+1) | 61 (+4) | 66 (-1) | +34 |
 | rules=off | 39 (-1) | 44 (0) | 47 (0) | 57 (0) | 67 (0) | +28 |
