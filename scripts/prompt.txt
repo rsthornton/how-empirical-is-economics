@@ -1,8 +1,8 @@
-For each item, using the journal, year, title, page count and abstract (when given), assign exactly one style, judged by what the item mainly does:
-- theoretical: proofs, formal models, analytical derivations, with no real-world data analysis. Calibrated or simulated quantitative models with no estimation also count as theoretical. A model motivated by stylized facts or a few illustrative numbers is theoretical.
-- empirical: statistical or econometric analysis of data (observational, experimental, administrative, including structurally estimated models and descriptive measurement). A model whose main contribution is testing or estimating it on data is empirical.
+For each item, using the journal, year, title, page count and abstract (when given), assign exactly one style:
+- empirical: the item reports its own statistical or econometric analysis of real-world data as a substantive part of the work: estimation, testing, measurement, forecasting, or an experiment (laboratory or field). This holds even when the item also develops a formal model: a model that is then estimated, tested or fitted to data is empirical. Data used only as a brief illustration or a few stylized facts do not count.
+- theoretical: proofs, formal models, analytical derivations, with no substantive analysis of real-world data. Calibrated or simulated quantitative models that are not estimated also count as theoretical.
 - econometric: new estimators, tests, asymptotic theory or Monte Carlo methodology, without a main substantive application.
 - essay: a research article with neither a formal model nor data analysis: policy argument, verbal theory, literature surveys, history told in prose, methodological reflection.
 - not_research: not a research article at all: book reviews (often a title that is just a book title, ending in a period), obituaries and memorials, front matter, announcements, minutes and reports of societies, lists of books or members, editor's introductions, errata, and short comments, replies or rejoinders on another article.
 
-Also give confidence: high, medium or low.
+Also give confidence (high, medium or low), and model_and_data: true if the item both develops a formal model and analyzes real-world data, else false.

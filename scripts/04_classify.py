@@ -14,8 +14,10 @@ from lib import DATA, LOCAL, keychain
 MODEL = "claude-haiku-5-5"
 CHUNK = 20_000  # requests per batch: well under the API limits of 100,000 requests and 256 MB
 BASE = os.environ.get("ANTHROPIC_BASE", "http://localhost:4000/anthropic")
-PROMPT = open(os.path.join(os.path.dirname(__file__), "prompt.txt")).read() + \
-    '\nAnswer with JSON only: {"style": "theoretical|empirical|econometric|essay|not_research", "confidence": "high|medium|low"}'
+RUN = os.environ.get("RUN", "v4")  # v3: the first full run (narrow definition of empirical), prompt_v3.txt
+PROMPT = open(os.path.join(os.path.dirname(__file__), "prompt.txt" if RUN == "v4" else f"prompt_{RUN}.txt")).read() + \
+    ('\nAnswer with JSON only: {"style": "theoretical|empirical|econometric|essay|not_research", "confidence": "high|medium|low", "model_and_data": true|false}'
+     if RUN == "v4" else '\nAnswer with JSON only: {"style": "theoretical|empirical|econometric|essay|not_research", "confidence": "high|medium|low"}')
 PROMPT_SHA = hashlib.sha256(PROMPT.encode()).hexdigest()[:12]
 
 
@@ -51,7 +53,7 @@ def request(w):
 
 
 def submit():
-    state_path = LOCAL / "batches.json"
+    state_path = LOCAL / f"batches_{RUN}.json"
     state = json.load(open(state_path)) if state_path.exists() else {"prompt_sha": PROMPT_SHA, "model": MODEL, "batches": []}
     if state["prompt_sha"] != PROMPT_SHA:
         raise SystemExit("prompt changed since earlier batches; start a new run")
@@ -66,7 +68,7 @@ def submit():
 
 
 def status():
-    state = json.load(open(LOCAL / "batches.json"))
+    state = json.load(open(LOCAL / f"batches_{RUN}.json"))
     ended = True
     for b in state["batches"]:
         d = json.loads(call(f"/{b['id']}"))
@@ -76,13 +78,13 @@ def status():
 
 
 def fetch():
-    state = json.load(open(LOCAL / "batches.json"))
-    with gzip.open(DATA / "labels_raw.jsonl.gz", "wt") as out:
+    state = json.load(open(LOCAL / f"batches_{RUN}.json"))
+    with gzip.open(DATA / f"labels_raw_{RUN}.jsonl.gz", "wt") as out:
         for b in state["batches"]:
             for line in call(f"/{b['id']}/results").splitlines():
                 r = json.loads(line)
                 out.write(json.dumps({"batch": b["id"], "model": MODEL, "prompt_sha": PROMPT_SHA, **r}) + "\n")
-    print("written", DATA / "labels_raw.jsonl.gz")
+    print("written", DATA / f"labels_raw_{RUN}.jsonl.gz")
 
 
 if __name__ == "__main__":

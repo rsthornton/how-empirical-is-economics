@@ -1,0 +1,41 @@
+{
+  "n": 3998,
+  "agreement": 0.839,
+  "empirical_share_title_only": 0.572,
+  "empirical_share_with_abstract": 0.649,
+  "gap_points": -7.7,
+  "confusion": [
+    [
+      "theoretical->empirical",
+      301
+    ],
+    [
+      "essay->empirical",
+      146
+    ],
+    [
+      "essay->theoretical",
+      49
+    ],
+    [
+      "empirical->theoretical",
+      43
+    ],
+    [
+      "econometric->empirical",
+      21
+    ],
+    [
+      "econometric->theoretical",
+      19
+    ],
+    [
+      "theoretical->econometric",
+      12
+    ],
+    [
+      "empirical->essay",
+      11
+    ]
+  ]
+}
