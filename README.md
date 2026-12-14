@@ -56,6 +56,7 @@ Every figure is rebuilt from the committed data by `scripts/rebuild.sh` (vector 
 
 Each row changes one setting from the baseline (broad definition of empirical, essays left out, title-only correction on, articles unweighted, not-research rules on, all works, the 67-journal panel, AER Papers and Proceedings left out). The last row combines Angrist et al.'s own choices.
 
+<!-- settings grid: written by scripts/rebuild.sh from results/settings_grid.md -->
 | Change from the baseline | 1980–1989 | 1990–1999 | 2000–2009 | 2010–2015 | 2021–2026 | Rise, 1980s to 2020s |
 |---|---|---|---|---|---|---|
 | baseline | 40 | 44 | 47 | 57 | 67 | +27 |
@@ -73,6 +74,7 @@ Each row changes one setting from the baseline (broad definition of empirical, e
 | correction=off, essays=theory, weights=angrist (Angrist et al.'s choices) † | 28 (-12) | 37 (-7) | 44 (-2) | 56 (-2) | 63 (-4) | +35 |
 
 Empirical share of research articles, percent; in brackets, the change from the baseline in points. † no title-only correction (it is measured for the broad definition on the full sample only); compare those rows with correction=off.
+<!-- end settings grid -->
 
 What the rows say:
 - **Definition.** Requiring data analysis to be the main contribution (narrow) costs 2 to 4 points. Counting every paper that builds a formal model and fits it to data as theory (data-only) costs 12 to 15 points at every date: about 12% of research articles since 1980 do both. It is the largest single choice, and it shifts the level without changing the rise.
