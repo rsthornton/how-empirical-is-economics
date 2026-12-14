@@ -6,7 +6,7 @@ to https://api.anthropic.com and LITELLM_LOCAL_KEY is not used: ANTHROPIC_API_KE
 
 usage: python3 04_classify.py submit | status | fetch
 Out:   local/batches.json      batch ids
-       data/labels_raw.jsonl   every raw response, as returned (committed: model output, no abstract text)
+       data/labels_raw.jsonl.gz every raw response, as returned (committed: model output, no abstract text)
 """
 import gzip, hashlib, json, os, sys, urllib.request
 from lib import DATA, LOCAL, keychain
@@ -77,12 +77,12 @@ def status():
 
 def fetch():
     state = json.load(open(LOCAL / "batches.json"))
-    with open(DATA / "labels_raw.jsonl", "w") as out:
+    with gzip.open(DATA / "labels_raw.jsonl.gz", "wt") as out:
         for b in state["batches"]:
             for line in call(f"/{b['id']}/results").splitlines():
                 r = json.loads(line)
                 out.write(json.dumps({"batch": b["id"], "model": MODEL, "prompt_sha": PROMPT_SHA, **r}) + "\n")
-    print("written", DATA / "labels_raw.jsonl")
+    print("written", DATA / "labels_raw.jsonl.gz")
 
 
 if __name__ == "__main__":
