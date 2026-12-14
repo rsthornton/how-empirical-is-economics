@@ -17,8 +17,8 @@ def submit():
             w = json.loads(line)
             if w["abstract"]:
                 reqs.append(clf.request(dict(w, abstract="")))
-    ids = []
-    for k in range(0, len(reqs), clf.CHUNK):
+    ids = json.load(open(STATE)) if STATE.exists() else []  # resume: chunks already submitted are skipped
+    for k in range(len(ids) * clf.CHUNK, len(reqs), clf.CHUNK):
         d = json.loads(clf.call("", {"requests": reqs[k:k + clf.CHUNK]}))
         ids.append(d["id"]); json.dump(ids, open(STATE, "w")); print("submitted", d["id"], flush=True)
 

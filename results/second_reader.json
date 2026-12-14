@@ -1,0 +1,36 @@
+{
+  "n": 100,
+  "agreement": 0.88,
+  "agreement_with_abstract": 0.889,
+  "agreement_title_only": 0.875,
+  "agreement_fulltext": 0.842,
+  "n_fulltext": 19,
+  "empirical_share_opus": 0.62,
+  "empirical_share_haiku": 0.609,
+  "confusion": [
+    [
+      "haiku essay / opus empirical",
+      5
+    ],
+    [
+      "haiku essay / opus theoretical",
+      3
+    ],
+    [
+      "haiku theoretical / opus essay",
+      1
+    ],
+    [
+      "haiku theoretical / opus empirical",
+      1
+    ],
+    [
+      "haiku empirical / opus theoretical",
+      1
+    ],
+    [
+      "haiku essay / opus not_research",
+      1
+    ]
+  ]
+}

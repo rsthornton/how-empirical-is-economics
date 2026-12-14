@@ -33,7 +33,7 @@ def headers():
 def call(path, data=None):
     req = urllib.request.Request(f"{BASE}/v1/messages/batches{path}", headers=headers(),
                                  data=json.dumps(data).encode() if data is not None else None)
-    with urllib.request.urlopen(req, timeout=300) as r:
+    with urllib.request.urlopen(req, timeout=1200) as r:
         return r.read().decode()
 
 
