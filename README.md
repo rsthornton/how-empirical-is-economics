@@ -4,7 +4,9 @@ An open, rerunnable count of the share of published economics research that is e
 
 This extends Angrist, Azoulay, Ellison, Hill and Lu (2017), who measured the same thing for 1980 to 2015, to 2026 and, for eight core journals, back to 1900. Methods, checks and limits: [METHODS.md](METHODS.md). The plan written before the labels existed, and every change to it: [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md).
 
-![Empirical share of research articles, 1950 to 2024](results/figure_headline.png)
+![Empirical share of research articles, 1950 to 2024](results/figures/fig1_headline.png)
+
+*Figure 1. Empirical share of research articles (essays and non-research items left out), five-year centred mean. Shading before 1990: how far the series moves when the labels are calibrated to a stronger model. Circles: Hamermesh's hand counts for AER, JPE and QJE. Bars: Angrist et al.'s unweighted levels as stated in their text.*
 
 ## Findings
 
@@ -27,6 +29,26 @@ This extends Angrist, Azoulay, Ellison, Hill and Lu (2017), who measured the sam
 4. **Before about 1990 the series runs low.** In 1963, 1973 and 1983 it sits 6 to 18 points below Hamermesh's counts, and with Angrist et al.'s choices it starts below their stated levels. Neither a broader definition of empirical nor the title-only correction closed that gap. Tests rule out short pieces and the essay category as causes; a stronger model (Claude Opus) closes about half the gap, and labels from the title alone explain part of it in some years. Labels calibrated to Opus are reported as a setting and drawn as the shaded range in the figure; the headline labels were not changed to fit. The tests and what remains unexplained are in METHODS, Limits.
 
 5. **Before 1960 most of what the core journals published was essays,** that is, argument with neither a formal model nor data analysis: 96% of research articles in 1900 to 1919 and 62% in 1940 to 1959 (fewer by a stronger model's reading, 78% in 1900 to 1919). The share of empirical work among the rest rests on few articles and differs widely between readers, so the figure starts in 1950.
+
+## Figures
+
+Every figure is rebuilt from the committed data by `scripts/rebuild.sh` (vector PDF and PNG in `results/figures/`).
+
+![The mix of research styles](results/figures/fig2_composition.png)
+
+*Figure 2. The mix of research styles among research articles. (a) Eight core journals, 1905 to 2024: essays give way first to theory, from the 1930s, and then to empirical work. (b) The 67-journal panel from 1982.*
+
+![Judgement calls](results/figures/fig3_settings.png)
+
+*Figure 3. The 1980s (open) and 2021 to 2026 (filled) under each judgement call, one changed at a time; dashed lines mark the baseline. The level moves by up to 14 points; the rise, at right, stays between 20 and 35 points.*
+
+![Benchmark against hand counts](results/figures/fig4_benchmark.png)
+
+*Figure 4. This study against Hamermesh's hand counts in his years and journals, with the tests of the early gap: Haiku and Opus relabelling the same works under his own five-method scheme.*
+
+![Journals](results/figures/fig5_journals.png)
+
+*Figure 5. Every journal with at least 30 theoretical, empirical or econometric articles in both periods, 1980 to 1989 (open) and 2021 to 2026 (filled). Core journals in bold. A few journals fell, such as the Journal of Business and Economic Statistics, where methods papers (econometric) replaced applied ones.*
 
 ## How the judgement calls move the result
 
@@ -85,7 +107,15 @@ Cherrier (2016) points out that counts in top journals measure prestige more tha
 
 ## Reproducing
 
-Requires Python 3.11 or later, `pdftotext` (poppler) for the second reader, and `uv` for the figure. Labels come from the Anthropic Message Batches API.
+**From the committed data, in one command** (no API key, no network, about two minutes):
+
+```
+scripts/rebuild.sh
+```
+
+It rebuilds every series, correction, check, the settings table and all five figures, and should leave `git status` clean: on 2026-12-15 it reproduced every committed result byte for byte with the local corpus file removed.
+
+**From scratch**, calling OpenAlex and the model again, the steps are below. Requires Python 3.10 or later, `pdftotext` (poppler) for the second reader, and `uv` for the figures. Labels come from the Anthropic Message Batches API.
 
 | Step | Script | Needs | Cost (Dec 2026) |
 |---|---|---|---|
@@ -99,23 +129,24 @@ Requires Python 3.11 or later, `pdftotext` (poppler) for the second reader, and 
 | Title-only labels, all works with an abstract | `09_title_all.py` | Anthropic key | about $3.50 |
 | Second reader (Opus) | `10_second_reader.py` | Anthropic key | under $1 |
 | Corrected series | `11_correct.py` | | |
-| Figure | `uv run scripts/12_figure.py` | | |
 | Settings | `13_settings.py` | | |
 | Tests under Hamermesh's scheme | `14_hamermesh_scheme.py length, submit, status, fetch, score` | Anthropic key | about $3 |
 | Opus sample before 1990 | `15_model_sample.py draw, submit, status, fetch, score` | Anthropic key | about $8 |
 | Intervals for the calibration | `16_calibration_ci.py` | | |
+| Figures | `uv run scripts/17_figures.py` | | |
 
 Keys are read from the environment or the macOS Keychain (`OPENALEX_API_KEY`, `ANTHROPIC_API_KEY`; see `scripts/lib.py`). By default the label scripts call a local proxy; set `ANTHROPIC_BASE=https://api.anthropic.com` to call Anthropic directly. `RUN=v3` selects the first, narrow-definition run.
 
-Steps 06, 08, 11, 12, 13 and 16, and the `length` test of step 14, run from the committed data alone, with no API calls (checked with the local corpus file removed). The file with abstract text (`local/corpus_*.jsonl.gz`) is not committed, because abstracts belong to their publishers; the steps that send works to a model need it, and `02_corpus.py` rebuilds it, though OpenAlex will have changed since the freeze date. Titles, page counts and every model response are committed, so every label can be inspected.
+Every step without a key in the table runs from the committed data alone; `rebuild.sh` runs them in order. The file with abstract text (`local/corpus_*.jsonl.gz`) is not committed, because abstracts belong to their publishers; the steps that send works to a model need it, and `02_corpus.py` rebuilds it, though OpenAlex will have changed since the freeze date. Titles, page counts and every model response are committed, so every label can be inspected.
 
 ## Layout
 
 ```
 README.md, METHODS.md, ANALYSIS_PLAN.md
 data/      journals, corpus with titles (no abstracts), raw model responses for every run, parsed labels
-results/   series, corrected series, benchmarks, title-only tests, second reader, settings grid, figure
-scripts/   numbered steps; lib.py (keys, OpenAlex), rules.py (not-research rules), shares.py (the share engine), prompt.txt
+results/   series, corrected series, benchmarks, title-only tests, second reader, settings grid, calibration
+results/figures/   the five figures, PDF and PNG
+scripts/   numbered steps; rebuild.sh (everything from committed data); lib.py (keys, OpenAlex), rules.py (not-research rules), shares.py (the share engine), prompt.txt
 pilot/     the runs that shaped the prompt, kept for the record and not used for validation
 ```
 

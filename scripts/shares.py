@@ -125,6 +125,7 @@ def compute(D, cfg, by="period"):
         if cfg["journals"] == "panel" and y < 1980: continue
         if cfg["journals"] == "core8" and r["core"] != "True": continue
         if cfg["journals"] == "top3" and r["journal_id"] not in TOP3: continue
+        if cfg.get("only") and r["journal_id"] != cfg["only"]: continue  # one journal (figures)
         if cfg["pp"] == "out" and r["aer_pp"] == "True": continue
         if cfg["sample"] == "abstract-only" and r["has_abstract"] != "True": continue
         s = label(D, r, cfg)
@@ -153,7 +154,8 @@ def compute(D, cfg, by="period"):
             for k in STYLES: tot[k] += w * c[k]
         research = sum(tot[k] for k in STYLES[:4]); core = research - tot["essay"]
         denom = core if cfg["essays"] == "out" else research
-        out.append(dict(bucket=b, n=n[b], empirical=tot["empirical"] / denom if denom else math.nan,
+        out.append(dict(bucket=b, n=n[b], n_core=core, empirical=tot["empirical"] / denom if denom else math.nan,
                         essay_share=tot["essay"] / research if research else math.nan,
-                        theoretical=tot["theoretical"] / denom if denom else math.nan))
+                        theoretical=tot["theoretical"] / denom if denom else math.nan,
+                        mix={k: tot[k] / research if research else math.nan for k in STYLES[:4]}))
     return out

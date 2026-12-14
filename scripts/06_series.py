@@ -3,7 +3,6 @@
 Out: data/labels.csv            final label per work (model, rule, final)
      results/series_by_year.csv  shares by year, for the panel and the core journals
      results/series_by_period.csv
-     results/figure_headline.png
 """
 import csv, gzip, json, re, collections, math
 from lib import DATA, RESULTS
