@@ -1,0 +1,70 @@
+name,first_year,importance,core,openalex_id,openalex_name,issn_l,match
+AMERICAN ECONOMIC REVIEW,1916,0.261,True,S23254222,American Economic Review,0002-8282,name search
+JOURNAL OF POLITICAL ECONOMY,1919,0.127,True,S95323914,Journal of Political Economy,0022-3808,name search
+ECONOMETRICA,1934,0.086,True,S95464858,Econometrica,0012-9682,name search
+QUARTERLY JOURNAL OF ECONOMICS,1902,0.077,True,S203860005,The Quarterly Journal of Economics,0033-5533,name search
+REVIEW OF ECONOMIC STUDIES,1936,0.046,True,S88935262,The Review of Economic Studies,0034-6527,name search
+REVIEW OF ECONOMICS AND STATISTICS,1950,0.033,True,S180061323,The Review of Economics and Statistics,0034-6535,name search
+JOURNAL OF MONETARY ECONOMICS,1976,0.031,False,S6711363,Journal of Monetary Economics,0304-3932,name search
+JOURNAL OF ECONOMIC THEORY,1969,0.030,False,S149131268,Journal of Economic Theory,0022-0531,name search
+BELL JOURNAL OF ECONOMICS,1970,0.022,False,S2596855755,The Bell Journal of Economics,0361-915X,name search
+ECONOMIC JOURNAL,1902,0.022,True,S45992627,The Economic Journal,0013-0133,name search
+JOURNAL OF ECONOMIC PERSPECTIVES,1988,0.022,False,S72880728,The Journal of Economic Perspectives,0895-3309,name search
+JOURNAL OF PUBLIC ECONOMICS,1976,0.019,False,S199447588,Journal of Public Economics,0047-2727,name search
+RAND JOURNAL OF ECONOMICS,1984,0.019,False,S34139249,The RAND Journal of Economics,0741-6261,name search
+JOURNAL OF ECONOMIC LITERATURE,1969,0.018,False,S127708089,Journal of Economic Literature,0022-0515,name search
+JOURNAL OF INTERNATIONAL ECONOMICS,1972,0.014,False,S198098467,Journal of International Economics,0022-1996,issn
+JOURNAL OF LAW & ECONOMICS,1958,0.014,False,S998097505,The Journal of Law and Economics,0022-2186,issn
+GAMES AND ECONOMIC BEHAVIOR,1991,0.013,False,S94044085,Games and Economic Behavior,0899-8256,name search
+JOURNAL OF LABOR ECONOMICS,1983,0.011,False,S8557221,Journal of Labor Economics,0734-306X,name search
+ECONOMICA,1927,0.011,True,S108845946,Economica,0013-0427,name search
+INTERNATIONAL ECONOMIC REVIEW,1960,0.010,False,S179979277,International Economic Review,0020-6598,issn
+JOURNAL OF HUMAN RESOURCES,1966,0.010,False,S62957338,The Journal of Human Resources,0022-166X,name search
+JOURNAL OF THE EUROPEAN ECONOMIC ASSOCIATION,2005,0.010,False,S165087003,Journal of the European Economic Association,1542-4766,name search
+ECONOMIC INQUIRY,1974,0.009,False,S206615888,Economic Inquiry,0043-3640,name search
+EUROPEAN ECONOMIC REVIEW,1969,0.009,False,S69338747,European Economic Review,0014-2921,name search
+BROOKINGS PAPERS ON ECONOMIC ACTIVITY,1970,0.009,False,S4210173904,Brookings Papers on Economic Activity,0007-2303,name search
+JOURNAL OF ECONOMETRICS,1980,0.008,False,S127742747,Journal of Econometrics,0304-4076,name search
+ECONOMICS LETTERS,1978,0.008,False,S36178057,Economics Letters,0165-1765,name search
+JOURNAL OF ECONOMIC BEHAVIOR & ORGANIZATION,1980,0.007,False,S62201805,Journal of Economic Behavior & Organization,0167-2681,name search
+JOURNAL OF MONEY CREDIT AND BANKING,1976,0.007,False,S2058785,Journal of money credit and banking,0022-2879,name search
+ANNALS OF ECONOMIC AND SOCIAL MEASUREMENT,1974,0.007,False,S2595077032,Annals of Economic and Social Measurement,,name search
+AMERICAN ECONOMIC JOURNAL: APPLIED ECONOMICS,2009,0.006,False,S42893225,American Economic Journal Applied Economics,1945-7790,name search
+JOURNAL OF ECONOMIC HISTORY,1945,0.006,False,S122073985,The Journal of Economic History,0022-0507,name search
+AMERICAN ECONOMIC JOURNAL: MACROECONOMICS,2009,0.006,False,S170166683,American Economic Journal Macroeconomics,1945-7715,name search
+SOUTHERN ECONOMIC JOURNAL,1956,0.006,False,S16296580,Southern Economic Journal,0038-4038,name search
+REVIEW OF ECONOMIC DYNAMICS,2001,0.006,False,S163499366,Review of Economic Dynamics,1094-2025,name search
+JOURNAL OF DEVELOPMENT ECONOMICS,1976,0.006,False,S101209419,Journal of Development Economics,0304-3878,name search
+AMERICAN ECONOMIC JOURNAL: ECONOMIC POLICY,2009,0.006,False,S158011328,American Economic Journal Economic Policy,1945-774X,name search
+INDUSTRIAL & LABOR RELATIONS REVIEW,1956,0.005,False,S192274990,Industrial and Labor Relations Review,0019-7939,name search
+CANADIAN JOURNAL OF ECONOMICS-REVUE CANADIENNE D ECONOMIQUE,1973,0.005,False,S76440981,Canadian Journal of Economics/Revue canadienne d économique,0008-4085,name search
+CARNEGIE-ROCHESTER CONFERENCE SERIES ON PUBLIC POLICY,1976,0.005,False,S2898340981,Carnegie-Rochester Conference Series on Public Policy,0167-2231,issn
+NATIONAL TAX JOURNAL,1956,0.005,False,S116184629,National Tax Journal,0028-0283,name search
+JOURNAL OF LAW ECONOMICS & ORGANIZATION,1989,0.005,False,S4210168091,The Journal of Law Economics and Organization,1465-7341,name search
+JOURNAL OF ECONOMIC EDUCATION,1969,0.005,False,S128621090,The Journal of Economic Education,0022-0485,name search
+JOURNAL OF ECONOMIC DYNAMICS & CONTROL,1980,0.004,False,S44585919,Journal of Economic Dynamics and Control,0165-1889,name search
+JOURNAL OF INDUSTRIAL ECONOMICS,1956,0.004,False,S99067594,Journal of Industrial Economics,0022-1821,issn
+JOURNAL OF URBAN ECONOMICS,1974,0.004,False,S147692640,Journal of Urban Economics,0094-1190,name search
+JOURNAL OF BUSINESS & ECONOMIC STATISTICS,1985,0.004,False,S18095783,Journal of Business and Economic Statistics,0735-0015,name search
+JOURNAL OF HEALTH ECONOMICS,1983,0.004,False,S166621295,Journal of Health Economics,0167-6296,name search
+JOURNAL OF RISK AND UNCERTAINTY,1990,0.004,False,S106686155,Journal of Risk and Uncertainty,0895-5646,name search
+ECONOMIC THEORY,1995,0.004,False,S579031,Economic Theory,0938-2259,issn
+OXFORD ECONOMIC PAPERS-NEW SERIES,1966,0.004,False,S26073974,Oxford Economic Papers,0030-7653,issn
+NBER MACROECONOMICS ANNUAL,1987,0.004,False,S127060114,NBER Macroeconomics Annual,0889-3365,name search
+SCANDINAVIAN JOURNAL OF ECONOMICS,1976,0.004,False,S165253824,Scandinavian Journal of Economics,0347-0520,name search
+JOURNAL OF ENVIRONMENTAL ECONOMICS AND MANAGEMENT,1974,0.004,False,S200872515,Journal of Environmental Economics and Management,0095-0696,name search
+EXPERIMENTAL ECONOMICS,2000,0.003,False,S181493553,Experimental Economics,1386-4157,issn
+PUBLIC INTEREST,1965,0.003,False,S195995753,The Public interest/The public interest,0033-3557,name search
+INTERNATIONAL MONETARY FUND STAFF PAPERS,1966,0.003,False,S191240477,IMF Staff Papers,1020-7635,name search
+MONTHLY LABOR REVIEW,1918,0.003,False,S58891722,Monthly labor review,0098-1818,name search
+BELL JOURNAL OF ECONOMICS AND MANAGEMENT SCIENCE,1971,0.003,False,S4210229454,The Bell Journal of Economics and Management Science,0005-8556,name search
+JOURNAL OF ECONOMICS & MANAGEMENT STRATEGY,1995,0.003,False,S115237062,Journal of Economics & Management Strategy,1058-6407,name search
+EXPLORATIONS IN ECONOMIC HISTORY,1969,0.003,False,S145471836,Explorations in Economic History,0014-4983,name search
+AMERICAN JOURNAL OF AGRICULTURAL ECONOMICS,1968,0.002,False,S91754907,American Journal of Agricultural Economics,0002-9092,name search
+KYKLOS,1956,0.002,False,S91661715,Kyklos,0023-5962,name search
+ECONOMIC DEVELOPMENT AND CULTURAL CHANGE,1955,0.002,False,S71670289,Economic Development and Cultural Change,0013-0079,name search
+LAND ECONOMICS,1956,0.002,False,S149285975,Land Economics,0023-7639,name search
+ECONOMIC RECORD,1966,0.002,False,S130179515,Economic Record,0013-0249,name search
+WORLD DEVELOPMENT,1976,0.002,False,S85457386,World Development,0305-750X,name search
+JOURNAL OF MATHEMATICAL ECONOMICS,1980,0.002,False,S202934171,Journal of Mathematical Economics,0304-4068,name search
+ECONOMETRIC THEORY,1988,0.001,False,S49389958,Econometric Theory,0266-4666,name search

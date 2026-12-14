@@ -1,0 +1,8 @@
+{
+  "pulled": "2026-12-14",
+  "works": 221206,
+  "with_abstract": 95650,
+  "openalex_calls": 1138,
+  "openalex_cost_usd": 0.1138,
+  "raw_file": "corpus_2026-12-14.jsonl.gz"
+}
