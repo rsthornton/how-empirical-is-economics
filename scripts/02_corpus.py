@@ -4,7 +4,7 @@ Panel: every journal in data/journals.csv for 1980-2026; the eight core journals
 Kept: OpenAlex types article and review (and conference-paper for Carnegie-Rochester, which OpenAlex files that way).
 
 Out: local/corpus_<date>.jsonl.gz  full records with abstract text (not committed: abstracts are publishers' text)
-     data/corpus.csv               one row per work, no abstract text (committed)
+     data/corpus.csv               one row per work with title, no abstract text (committed; OpenAlex metadata is CC0)
      data/corpus_meta.json         date pulled, counts, cost
 """
 import csv, datetime, gzip, json
@@ -46,7 +46,7 @@ def main():
                                language=w.get("language"))
                     rec["aer_pp"] = sid == PP_SOURCE and rec["year"] <= 2017 and str(b.get("issue")) == "2"
                     raw.write(json.dumps(rec) + "\n")
-                    rows.append({k: rec[k] for k in ("id", "doi", "year", "type", "journal_id", "core", "volume", "issue",
+                    rows.append({k: rec[k] for k in ("id", "doi", "title", "year", "type", "journal_id", "core", "volume", "issue",
                                                      "pages", "abstract_words", "cited_by", "language", "aer_pp")}
                                 | {"has_abstract": bool(rec["abstract"])})
                 cursor = d["meta"].get("next_cursor") if d["results"] else None

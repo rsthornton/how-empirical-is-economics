@@ -40,6 +40,12 @@ def works():
                 yield w
 
 
+def years():
+    """Year of each work in the test, from the committed corpus (score needs no abstracts)."""
+    return {r["id"]: int(r["year"]) for r in csv.DictReader(open(DATA / "corpus.csv"))
+            if r["journal_id"] in TOP3 and int(r["year"]) in YEARS and r["aer_pp"] == "False"}
+
+
 def length():
     labels = {r["id"]: r for r in csv.DictReader(open(DATA / "labels_v4.csv"))}
     pages = {r["id"]: int(r["pages"]) if r["pages"] else 0 for r in csv.DictReader(open(DATA / "corpus.csv"))}
@@ -90,7 +96,7 @@ def fetch():
 
 
 def score():
-    year = {w["id"]: w["year"] for w in works()}
+    year = years()
     labels = {r["id"]: r for r in csv.DictReader(open(DATA / "labels_v4.csv"))}
     got = collections.defaultdict(dict)
     for line in gzip.open(DATA / "hamermesh_scheme_raw.jsonl.gz", "rt"):

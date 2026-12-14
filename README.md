@@ -107,13 +107,13 @@ Requires Python 3.11 or later, `pdftotext` (poppler) for the second reader, and 
 
 Keys are read from the environment or the macOS Keychain (`OPENALEX_API_KEY`, `ANTHROPIC_API_KEY`; see `scripts/lib.py`). By default the label scripts call a local proxy; set `ANTHROPIC_BASE=https://api.anthropic.com` to call Anthropic directly. `RUN=v3` selects the first, narrow-definition run.
 
-Every step without a key in the table runs from the committed data with no API calls. The corpus file with abstract text (`local/corpus_*.jsonl.gz`) is not committed, because abstracts belong to their publishers. Scripts that need it say so; `02_corpus.py` rebuilds it, though OpenAlex will have changed since the freeze date.
+Steps 06, 08, 11, 12, 13 and 16, and the `length` test of step 14, run from the committed data alone, with no API calls (checked with the local corpus file removed). The file with abstract text (`local/corpus_*.jsonl.gz`) is not committed, because abstracts belong to their publishers; the steps that send works to a model need it, and `02_corpus.py` rebuilds it, though OpenAlex will have changed since the freeze date. Titles, page counts and every model response are committed, so every label can be inspected.
 
 ## Layout
 
 ```
 README.md, METHODS.md, ANALYSIS_PLAN.md
-data/      journals, corpus (no abstracts), raw model responses for every run, parsed labels
+data/      journals, corpus with titles (no abstracts), raw model responses for every run, parsed labels
 results/   series, corrected series, benchmarks, title-only tests, second reader, settings grid, figure
 scripts/   numbered steps; lib.py (keys, OpenAlex), rules.py (not-research rules), shares.py (the share engine), prompt.txt
 pilot/     the runs that shaped the prompt, kept for the record and not used for validation

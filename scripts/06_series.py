@@ -45,12 +45,8 @@ def shares(rows):
 def main():
     corpus = {r["id"]: r for r in csv.DictReader(open(DATA / "corpus.csv"))}
     weights = {j["openalex_id"]: float(j["importance"]) for j in csv.DictReader(open(DATA / "journals.csv"))}
-    titles = {}
+    titles = {i: c["title"] for i, c in corpus.items()}
     import gzip
-    from lib import LOCAL
-    with gzip.open(sorted(LOCAL.glob("corpus_*.jsonl.gz"))[-1], "rt") as f:
-        for line in f:
-            w = json.loads(line); titles[w["id"]] = w["title"]
     labels = {}
     for line in gzip.open(DATA / f"labels_raw_{RUN}.jsonl.gz", "rt"):
         r = json.loads(line); labels[r["custom_id"]] = parse(r)
