@@ -64,6 +64,23 @@ python3 scripts/13_settings.py --grid          # rewrites the table above
 python3 scripts/13_settings.py --help
 ```
 
+## Related work
+
+The empirical turn in economics is well documented; what this study adds is the length of the series, the breadth of journals and a pipeline anyone can rerun. A search on 2026-12-15 (web, abstracts or full text read for each entry below) found no study that labels every article in a broad set of economics journals from 1900 to the present with a language model and releases it to be rerun, and none that uses OpenAlex to measure method shares.
+
+| Study | Corpus | Method | Relation to this study |
+|---|---|---|---|
+| Angrist et al. (2017, 2020) | about 135,000 articles, 80 journals, 1980 to 2015 | supervised classifier on titles and abstracts, about 5,000 hand labels | the design this study extends, in time and openness |
+| Hamermesh (2013, 2025) | AER, JPE, QJE, one year a decade, 1963 to 2024 | hand coding into five methods | the human benchmark used here |
+| De Vroey and Pensieroso (2021) | four top journals, selected years 1970 to 2018 | hand coding: pure theory, theory with measurement, pure measurement | a second hand-coded benchmark with another taxonomy |
+| Paldam (2021) | 3,415 papers, 10 general journals, every fifth year 1997 to 2017 | hand coding | theory share falls by 26 points |
+| Galiani, Gálvez and Nachman (2025) | 24,273 articles, general journals, 1970 to 2016 | machine learning on text | a style classifier over a shorter window |
+| Garg and Fetzer (2025, revised 2026) | 44,852 NBER and CEPR working papers, 1980 to 2023 | GPT-4o-mini on the first 30 pages; open code | the closest use of a language model; working papers, not journals; theoretical and non-empirical work falls from 51% to 28% |
+| Goldsmith-Pinkham (2024, 2026); Currie, Kleven and Zwiers (2020) | NBER papers and top journals, from the 1980s | keyword counts | which empirical methods, not how much empirical work |
+| Backhouse and Cherrier (2017); Biddle and Hamermesh (2017) | | history; hand coding | read the change as an applied turn, not only an empirical one |
+
+Cherrier (2016) points out that counts in top journals measure prestige more than the volume of empirical work. A measure over all 69 journals speaks to that, and the gap between the core journals and the panel in the first table is one answer.
+
 ## Reproducing
 
 Requires Python 3.11 or later, `pdftotext` (poppler) for the second reader, and `uv` for the figure. Labels come from the Anthropic Message Batches API.
@@ -103,4 +120,17 @@ pilot/     the runs that shaped the prompt, kept for the record and not used for
 - Angrist, J., P. Azoulay, G. Ellison, R. Hill and S. F. Lu (2020). Inside job or deep impact? Extramural citations and the influence of economic scholarship. *Journal of Economic Literature* 58(1), 3 to 52. Online appendix, Table A2 (the journal list and weights).
 - Hamermesh, D. S. (2013). Six decades of top economics publishing: who and how? *Journal of Economic Literature* 51(1), 162 to 172.
 - Hamermesh, D. S. (2025). The demographic and research styles of economics writing. IZA Discussion Paper 17863. Figure 2 is the benchmark used here.
+- Backhouse, R. E. and B. Cherrier (2017). The age of the applied economist: the transformation of economics since the 1970s. *History of Political Economy* 49 (supplement), 1 to 33.
+- Biddle, J. E. and D. S. Hamermesh (2017). Theory and measurement: emergence, consolidation, and erosion of a consensus. *History of Political Economy* 49 (supplement), 34 to 57.
+- Cherrier, B. (2016). Is there really an empirical turn in economics? Institute for New Economic Thinking, blog, 29 September.
+- Currie, J., H. Kleven and E. Zwiers (2020). Technology and big data are changing economics: mining text to track methods. *AEA Papers and Proceedings* 110, 42 to 48.
+- De Vroey, M. and L. Pensieroso (2021). Grounded in methodology, certified by journals: the rise and evolution of a mainstream in economics. LIDAM/IRES Discussion Paper 2021/15.
+- Galiani, S., R. H. Gálvez and I. Nachman (2025). Specialization trends in economics research: a large-scale study using natural language processing and citation analysis. *Economic Inquiry* 63(1), 289 to 329.
+- Garg, P. and T. Fetzer (2026). Causal claims in economics. arXiv:2501.06873, version 2.
+- Goldsmith-Pinkham, P. (2026). Tracking the credibility revolution across fields. arXiv:2405.20604; NBER Working Paper 35051.
+- Paldam, M. (2021). Methods used in economic research: an empirical study of trends and levels. *Economics* 15(1), 28 to 42.
 - OpenAlex: Priem, J., H. Piwowar and R. Orr (2022). OpenAlex: a fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833.
+
+## Licence
+
+Code under the MIT License; data, results, figures and text under CC BY 4.0. Material from others keeps its own terms. Details in [LICENSE](LICENSE).

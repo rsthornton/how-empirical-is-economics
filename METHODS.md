@@ -96,7 +96,7 @@ Every judgement call is a setting of `scripts/shares.py`, and `scripts/13_settin
 - That any single paper's label is right.
 - That the essay boundary matches anyone else's: Angrist et al.'s classifier had three styles.
 - That the corrected shares are unbiased: the correction rests on the assumption stated above.
-- That this study is the first of its kind: a fuller search of related work (including Goldsmith-Pinkham's tracking of empirical methods and Garg and Fetzer's work on causal claims) is pending.
+- That the finding is new. The rise of empirical work is documented by hand counts (Hamermesh; De Vroey and Pensieroso; Paldam) and by Angrist et al.'s classifier; this study adds length, breadth and a rerunnable pipeline (README, Related work).
 
 ## Cost
 

@@ -24,6 +24,7 @@ def grid(D):
     runs = [("baseline", {})]
     for k, opts in CHOICES.items():
         for v in opts[1:]:
+            if v == "top3": continue  # a check against Hamermesh, not an alternative panel
             runs.append((f"{k}={v}", {k: v}))
     runs.append(("correction=off, essays=theory, weights=angrist (Angrist et al.'s choices)",
                  dict(correction="off", essays="theory", weights="angrist")))

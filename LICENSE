@@ -1,0 +1,37 @@
+This repository is under two licences.
+
+Code (everything in scripts/): the MIT License, below.
+
+Data, results, figures and text (data/, results/, pilot/, README.md, METHODS.md, ANALYSIS_PLAN.md):
+Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Cite this repository when you reuse them.
+
+Material from others keeps its own terms:
+- OpenAlex metadata in data/corpus.csv is CC0 (https://openalex.org).
+- data/angrist_jel2020_tableA2_economics.tsv is the journal list and importance weights from Angrist et al. (2020),
+  Journal of Economic Literature 58(1), online appendix Table A2; cite them.
+- The Hamermesh values in scripts/08_benchmarks.py and scripts/14_hamermesh_scheme.py are read from Hamermesh (2025),
+  IZA Discussion Paper 17863, Figure 2 and Table 1; cite him.
+- Abstracts are the publishers' text and are not included.
+
+MIT License
+
+Copyright (c) 2026 Shingai Thornton
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,81 @@
+{
+  "length_and_correction": {
+    "1963": {
+      "hamermesh": 47.5,
+      "hamermesh_n": 86,
+      "ours_n": 77,
+      "ours": 26.7,
+      "ours_longest_n": 26.7,
+      "ours_8_pages_plus": 29.4,
+      "share_without_abstract": 0.73,
+      "ours_correction_off": 26.7,
+      "ours_correction_on": 20.8
+    },
+    "1973": {
+      "hamermesh": 41.0,
+      "hamermesh_n": 119,
+      "ours_n": 192,
+      "ours": 27.2,
+      "ours_longest_n": 32.3,
+      "ours_8_pages_plus": 30.3,
+      "share_without_abstract": 0.55,
+      "ours_correction_off": 27.2,
+      "ours_correction_on": 22.5
+    },
+    "1983": {
+      "hamermesh": 37.5,
+      "hamermesh_n": 125,
+      "ours_n": 171,
+      "ours": 23.1,
+      "ours_longest_n": 25.9,
+      "ours_8_pages_plus": 26.1,
+      "share_without_abstract": 0.28,
+      "ours_correction_off": 23.1,
+      "ours_correction_on": 21.9
+    },
+    "1993": {
+      "hamermesh": 60.5,
+      "hamermesh_n": 136,
+      "ours_n": 138,
+      "ours": 60.2,
+      "ours_longest_n": 61.1,
+      "ours_8_pages_plus": 60.5,
+      "share_without_abstract": 0.13,
+      "ours_correction_off": 60.2,
+      "ours_correction_on": 60.6
+    },
+    "2003": {
+      "hamermesh": 59.5,
+      "hamermesh_n": 135,
+      "ours_n": 186,
+      "ours": 61.0,
+      "ours_longest_n": 61.8,
+      "ours_8_pages_plus": 63.3,
+      "share_without_abstract": 0.08,
+      "ours_correction_off": 61.0,
+      "ours_correction_on": 61.7
+    },
+    "2011": {
+      "hamermesh": 72.0,
+      "hamermesh_n": 147,
+      "ours_n": 299,
+      "ours": 72.4,
+      "ours_longest_n": 69.7,
+      "ours_8_pages_plus": 68.2,
+      "share_without_abstract": 0.04,
+      "ours_correction_off": 72.4,
+      "ours_correction_on": 72.6
+    },
+    "2024": {
+      "hamermesh": 70.5,
+      "hamermesh_n": 248,
+      "ours_n": 239,
+      "ours": 71.4,
+      "ours_longest_n": 71.4,
+      "ours_8_pages_plus": 71.4,
+      "share_without_abstract": 0.03,
+      "ours_correction_off": 71.4,
+      "ours_correction_on": 71.3
+    }
+  }
+}

@@ -10,7 +10,7 @@ Settings (baseline first):
   weights     none | angrist    every article counts once, or journals weighted by Angrist et al.'s Table A2 importance
   rules       on | off          deterministic not-research rules (comments, short items, book-review titles) applied or not
   sample      all | abstract-only
-  journals    panel | core8     the full list from 1980, or the eight core journals from 1900
+  journals    panel | core8 | top3   the full list from 1980, the eight core journals from 1900, or AER, JPE, QJE from 1900
   pp          out | in          AER Papers and Proceedings issues left out or kept
 """
 import collections, csv, gzip, json, math, re
@@ -22,8 +22,9 @@ REPORT = [(1900, 1919), (1920, 1939), (1940, 1959), (1960, 1979), (1980, 1989), 
           (2000, 2009), (2010, 2015), (2016, 2020), (2021, 2026)]
 CHOICES = dict(definition=["broad", "narrow", "data-only"], essays=["out", "theory"], correction=["on", "off"],
                weights=["none", "angrist"], rules=["on", "off"], sample=["all", "abstract-only"],
-               journals=["panel", "core8"], pp=["out", "in"])
+               journals=["panel", "core8", "top3"], pp=["out", "in"])
 BASELINE = {k: v[0] for k, v in CHOICES.items()}
+TOP3 = {"S23254222", "S95323914", "S203860005"}  # AER, JPE, QJE: the journals of Hamermesh's counts
 
 
 def style_of(r):
@@ -99,6 +100,7 @@ def compute(D, cfg, by="period"):
         y = int(r["year"])
         if cfg["journals"] == "panel" and y < 1980: continue
         if cfg["journals"] == "core8" and r["core"] != "True": continue
+        if cfg["journals"] == "top3" and r["journal_id"] not in TOP3: continue
         if cfg["pp"] == "out" and r["aer_pp"] == "True": continue
         if cfg["sample"] == "abstract-only" and r["has_abstract"] != "True": continue
         s = label(D, r, cfg)
