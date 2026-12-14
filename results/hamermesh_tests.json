@@ -77,5 +77,111 @@
       "ours_correction_off": 71.4,
       "ours_correction_on": 71.3
     }
+  },
+  "his_scheme": {
+    "1963": {
+      "hamermesh": 47.5,
+      "hamermesh_n": 86,
+      "haiku_empirical": 28.9,
+      "haiku_full_length_n": 38,
+      "haiku_unassigned": 17,
+      "haiku_not_full_length": 53,
+      "opus_empirical": 37.3,
+      "opus_full_length_n": 67,
+      "opus_unassigned": 4,
+      "opus_not_full_length": 37,
+      "our_essays_under_his_scheme_haiku": {
+        "X": 16,
+        "3": 1,
+        "1": 3,
+        "U": 11,
+        "4": 1
+      }
+    },
+    "1973": {
+      "hamermesh": 41.0,
+      "hamermesh_n": 119,
+      "haiku_empirical": 29.9,
+      "haiku_full_length_n": 134,
+      "haiku_unassigned": 16,
+      "haiku_not_full_length": 126,
+      "opus_empirical": 36.3,
+      "opus_full_length_n": 168,
+      "opus_unassigned": 7,
+      "opus_not_full_length": 101,
+      "our_essays_under_his_scheme_haiku": {
+        "X": 24,
+        "U": 9,
+        "1": 8
+      }
+    },
+    "1983": {
+      "hamermesh": 37.5,
+      "hamermesh_n": 125,
+      "haiku_empirical": 21.4,
+      "haiku_full_length_n": 140,
+      "haiku_unassigned": 12,
+      "haiku_not_full_length": 69,
+      "opus_empirical": 30.0,
+      "opus_full_length_n": 160,
+      "opus_unassigned": 3,
+      "opus_not_full_length": 60,
+      "our_essays_under_his_scheme_haiku": {
+        "X": 15,
+        "null": 1,
+        "5": 1,
+        "1": 2,
+        "3": 2,
+        "U": 7
+      }
+    },
+    "1993": {
+      "hamermesh": 60.5,
+      "hamermesh_n": 136,
+      "haiku_empirical": 53.2,
+      "haiku_full_length_n": 124,
+      "haiku_unassigned": 8,
+      "haiku_not_full_length": 24,
+      "our_essays_under_his_scheme_haiku": {
+        "X": 5,
+        "1": 1,
+        "U": 4
+      }
+    },
+    "2003": {
+      "hamermesh": 59.5,
+      "hamermesh_n": 135,
+      "haiku_empirical": 56.1,
+      "haiku_full_length_n": 171,
+      "haiku_unassigned": 6,
+      "haiku_not_full_length": 33,
+      "our_essays_under_his_scheme_haiku": {
+        "X": 9,
+        "U": 5
+      }
+    },
+    "2011": {
+      "hamermesh": 72.0,
+      "hamermesh_n": 147,
+      "haiku_empirical": 66.8,
+      "haiku_full_length_n": 271,
+      "haiku_unassigned": 2,
+      "haiku_not_full_length": 71,
+      "our_essays_under_his_scheme_haiku": {
+        "X": 23,
+        "U": 1
+      }
+    },
+    "2024": {
+      "hamermesh": 70.5,
+      "hamermesh_n": 248,
+      "haiku_empirical": 61.0,
+      "haiku_full_length_n": 231,
+      "haiku_unassigned": 7,
+      "haiku_not_full_length": 27,
+      "our_essays_under_his_scheme_haiku": {
+        "X": 1
+      }
+    }
   }
 }

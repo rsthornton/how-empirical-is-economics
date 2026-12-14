@@ -61,7 +61,7 @@ It assumes that, within a stratum, a title says as much about style for a work w
 
 ## Checks
 
-**Published human counts (Hamermesh 2025).** Hamermesh hand-classified every full-length article in AER, JPE and QJE in seven years. His figure gives no table; values are read from the bars, to about 1.5 points. This study's labels for the same three journals, within a year either side, uncorrected, essays left out (`results/benchmark_hamermesh_v4.csv`):
+**Published human counts (Hamermesh 2025).** Hamermesh hand-classified the full-length articles in AER, JPE and QJE in seven years (86 to 248 a year; addresses, comments, replies, rejoinders and notes left out; in 1963, 17 could not be assigned a type). His figure gives no table; values are read from the bars, to about 1.5 points. This study's labels for the same three journals, within a year either side, uncorrected, essays left out (`results/benchmark_hamermesh_v4.csv`):
 
 | Year | Hamermesh | This study | Difference |
 |---|---|---|---|
@@ -85,7 +85,12 @@ Every judgement call is a setting of `scripts/shares.py`, and `scripts/13_settin
 
 ## Limits
 
-- **The early gap.** Before about 1990 the shares sit 6 to 18 points under Hamermesh's counts and under Angrist et al.'s stated levels. Likely sources, none tested against human labels here: comments, notes and short pieces that Hamermesh's full-length count leaves out but this corpus keeps; works labelled from the title alone, which are most of the early record; and where the line between essay and research falls in early decades.
+- **The early gap.** Before about 1990 the shares sit under Hamermesh's counts (in his exact years: 27% against 47.5% in 1963, 27% against 41% in 1973, 23% against 37.5% in 1983) and under Angrist et al.'s stated levels. From 1993 they agree within 1.5 points. Four causes were tested on 2026-12-15 (`scripts/14_hamermesh_scheme.py`, `results/hamermesh_tests.json`):
+  1. *Short pieces that his count leaves out.* Keeping only the longest works each year, as many as he counted, raises the early shares by 0 to 5 points. Not the cause.
+  2. *The essay category.* Relabelling every AER, JPE and QJE work in his seven years under his own scheme (five methods, plus "not a full-length article" and "cannot be assigned") puts this study's early essays almost all into "not full-length" or "cannot be assigned", not into empirical, and leaves Haiku's early shares as low as before (29%, 30%, 21%). Not the cause.
+  3. *Labels from the title alone.* In 1973 works with an abstract come out at 40% (Haiku) and 41% (Opus), matching Hamermesh's 41%, while title-only works come out at 18% and 32%. In 1963 and 1983 the split does not line up the same way. A partial cause in some years; the title-only correction does not repair it, because it is estimated on works that have an abstract.
+  4. *The model.* Under his scheme, Claude Opus 5.5 gives 37%, 36% and 30% where Haiku gives 29%, 30% and 21%: about half the gap. With an abstract, Opus gives 50% in 1963 and 41% in 1973, close to his counts, but 27.5% in 1983 against his 37.5%.
+  So the early level depends on the model and on whether an abstract exists, by about 10 points, and about 10 points in 1983 remain unexplained. The rise after 1990 does not depend on either. The main labels were not changed after these tests: rerunning the early decades with a stronger model is a choice to make on principle, not to fit the benchmark.
 - **Before 1950.** Most research articles in the core journals are labelled essays (96% in 1900 to 1919, 62% in 1940 to 1959), so the empirical share among the rest rests on few articles and on the essay boundary. The figure starts in 1950.
 - **No human labels on this corpus.** The checks are published counts at the level of shares, title-only tests and a second model. Agreement with people at the level of single papers is not measured.
 - **One model family.** Both readers are Claude models and may share blind spots.

@@ -24,7 +24,7 @@ This extends Angrist, Azoulay, Ellison, Hill and Lu (2017), who measured the sam
 
 3. **From 1993 the labels match human counts.** Against Hamermesh's hand classification of every full-length article in AER, JPE and QJE, this study's empirical share is within 4 points in 1993, 2003, 2011 and 2024.
 
-4. **Before about 1990 the series runs low.** In 1963, 1973 and 1983 it sits 6 to 18 points below Hamermesh's counts, and with Angrist et al.'s choices it starts below their stated levels. Neither a broader definition of empirical nor the title-only correction closed that gap. It is reported as a limit, not tuned away (METHODS, Limits).
+4. **Before about 1990 the series runs low.** In 1963, 1973 and 1983 it sits 6 to 18 points below Hamermesh's counts, and with Angrist et al.'s choices it starts below their stated levels. Neither a broader definition of empirical nor the title-only correction closed that gap. Tests rule out short pieces and the essay category as causes; a stronger model (Claude Opus) closes about half the gap, and labels from the title alone explain part of it in some years. The labels were not changed to fit; the tests and what remains unexplained are in METHODS, Limits.
 
 5. **Before 1960 most of what the core journals published was essays,** that is, argument with neither a formal model nor data analysis: 96% of research articles in 1900 to 1919 and 62% in 1940 to 1959. The share of empirical work among the rest rests on few articles, so the figure starts in 1950.
 
