@@ -1,0 +1,103 @@
+# Methods
+
+What was counted, how each article got its label, how the labels were checked, and what the result does not show. The plan fixed before any full-corpus label existed, and every later change with its reason, is in [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md).
+
+## Question
+
+What share of published economics research is empirical rather than theoretical, and how has that changed from 1900 to 2026?
+
+## Corpus
+
+**Journals.** The 69 economics journals of Angrist et al. (2020, online appendix Table A2), with their importance weights (`data/angrist_jel2020_tableA2_economics.tsv`). Each is resolved to an OpenAlex source by name, or by ISSN where the name matched the wrong journal (eight cases, listed in `scripts/01_journals.py`); the result is `data/journals.csv`. Two journals in the list have no works from 1980 under the source resolved (Annals of Economic and Social Measurement; Bell Journal of Economics and Management Science), so the panel has 67.
+
+**Works.** Every OpenAlex work of type article or review in those journals, 1980 to 2026; for the eight journals that publish throughout (AER, JPE, QJE, Economic Journal, Econometrica, Review of Economic Studies, Review of Economics and Statistics, Economica), also 1900 to 1979. Pulled and frozen on 2026-12-14: 221,206 works, 95,650 with an abstract (`data/corpus.csv`, `data/corpus_meta.json`). OpenAlex keeps changing, so a new pull will differ slightly. For 1980 to 2015 the corpus has 133,918 works, against Angrist et al.'s 134,892 from EconLit.
+
+**AER Papers and Proceedings.** Until 2017 the May issue of the AER carried the Papers and Proceedings. Those 3,326 works are flagged and left out of the main series (setting `pp`).
+
+**Page counts.** From OpenAlex's first and last page. Elsevier journals use article numbers, where first equals last; those are treated as unknown, not as one page.
+
+## Labels
+
+**Styles.** Each work gets one of five:
+
+| Style | Meaning |
+|---|---|
+| empirical | its own substantive statistical or econometric analysis of real-world data, including experiments, even when it also builds a formal model |
+| theoretical | proofs, formal models, derivations, calibrated or simulated models that are not estimated; no substantive analysis of data |
+| econometric | new estimators, tests or asymptotic theory, without a main substantive application |
+| essay | a research article with neither a formal model nor data analysis: policy argument, verbal theory, surveys, history in prose |
+| not_research | book reviews, obituaries, front matter, announcements, minutes, lists, errata, short comments and replies |
+
+The first three are Angrist et al.'s styles. Essay is added because many articles before 1980 are neither theory nor data, and forcing them into one of the three moves the early shares. Not_research removes items that are not articles at all.
+
+**Model and prompt.** Claude Haiku 5.5 (`claude-haiku-5-5`) through the Anthropic Message Batches API, thinking off, at most 200 output tokens, one request per work. The model sees the journal, year, title, page count and abstract (or "none available"). The prompt is `scripts/prompt.txt`; its hash is stored with the batch ids, and the raw response for every work is in `data/labels_raw_v4.jsonl.gz`. The model also answers `model_and_data`: whether the work both develops a formal model and analyses real-world data.
+
+The prompt was shaped on a pilot of 1,550 works (`pilot/`), none of which is in the validation sample.
+
+**Rules.** Three deterministic rules in `scripts/rules.py` override the model to not_research: titles that mark comments, replies, front matter, obituaries and the like (6,655 works); items of two pages or fewer (3,758); and, before 2000, titles that are a bare book title ending in a period with no page range, which is how OpenAlex records old book reviews (6,284). The model alone agrees with most of these; turning the rules off changes the shares by at most 1 point (setting `rules`).
+
+**Two runs.** The first full run (v3, `scripts/prompt_v3.txt`) called a work empirical only when testing or estimating on data was its main contribution. Its shares matched Hamermesh's hand counts from 1993 but ran 6 to 19 points low before 1990. Both published benchmarks count any substantive analysis of data as empirical, so the definition was broadened before rerunning (v4, the headline), with no further tuning. The broader definition moved the early shares by under 2 points, so it was not the cause of the early gap. The v3 labels are kept as setting `definition=narrow`.
+
+Label counts in v4, AER Papers and Proceedings left out: empirical 80,357; theoretical 65,684; essay 27,973; econometric 14,224; not_research 29,576; no parsable answer 66.
+
+## Measures
+
+- **Headline:** empirical / (theoretical + empirical + econometric). Essays and not_research are left out.
+- **Angrist-comparable:** empirical / (theoretical + empirical + econometric + essay), that is, essays counted with theory, which is what a three-style classifier does with them.
+- **Essay share:** essay / all research articles.
+- **Weighted:** each article weighted by its journal's Table A2 importance weight.
+
+Series are reported by year (the figure uses a five-year centred mean) and by period, for the 67-journal panel from 1980 and for the eight core journals from 1900.
+
+## Works without an abstract
+
+57% of works have no abstract in OpenAlex. Coverage is near complete for most journals from about 2000, and near zero before 2016 for 23 journals, mostly published by Elsevier. Those works are labelled from the title, journal, year and page count alone.
+
+**How large the error is.** Every work that has an abstract (95,650) was labelled a second time with the abstract hidden (`scripts/09_title_all.py`). Title-only labels agree with abstract-based ones for 76% to 85% of works, depending on stratum (`results/title_confusion_v4.json`). In a 4,000-work test on the 23 journals, title-only labels put the empirical share 7.9 points too low, mostly by reading empirical papers as theory (`results/title_test_v4.json`).
+
+**Correction.** For each stratum (the 23 journals vs the rest, crossed with 1900 to 1979, 1980 to 1999, 2000 to 2015 and 2016 to 2026), the double labels give a confusion matrix, M[a][b] = P(title-only label a | abstract label b). Within each journal and period, the counts of title-only labels for works without an abstract are unfolded through their stratum's matrix by iterative Bayesian unfolding (`scripts/shares.py`), which finds the mix of true styles that best explains the observed title-only mix. The correction adds 2 to 3 points to the panel and almost nothing to the core journals after 1980.
+
+It assumes that, within a stratum, a title says as much about style for a work without an abstract as for one with an abstract. That cannot be tested here, because the works without an abstract have no second label.
+
+## Checks
+
+**Published human counts (Hamermesh 2025).** Hamermesh hand-classified every full-length article in AER, JPE and QJE in seven years. His figure gives no table; values are read from the bars, to about 1.5 points. This study's labels for the same three journals, within a year either side, uncorrected, essays left out (`results/benchmark_hamermesh_v4.csv`):
+
+| Year | Hamermesh | This study | Difference |
+|---|---|---|---|
+| 1963 | 47.5 | 29.6 | -17.9 |
+| 1973 | 41.0 | 28.1 | -12.9 |
+| 1983 | 37.5 | 31.2 | -6.3 |
+| 1993 | 60.5 | 56.7 | -3.8 |
+| 2003 | 59.5 | 61.2 | +1.7 |
+| 2011 | 72.0 | 68.7 | -3.3 |
+| 2024 | 70.5 | 72.2 | +1.7 |
+
+**Angrist et al. (2017).** They report an unweighted empirical share of about 50% from 1980 to 1995 and a little over 60% by 2015, and a weighted share of about a third in the early and mid 1980s and over 55% by 2015. With their choices (essays counted as theory, journal weights, no correction), this study gives, weighted, 26% in 1980, 22% in 1983 and 56% in 2015; unweighted, 30% in the 1980s and 50% in 2010 to 2015. The weighted series matches theirs by 2015 and starts lower. The unweighted series is lower throughout, by about 20 points in the 1980s and 10 by 2015: their unweighted share sits above their weighted one, ours below it. Part of the difference is the corpus (OpenAlex against EconLit) and the essay boundary; it is not resolved here.
+
+**A second, stronger reader.** Claude Opus 5.5 labelled the 100-work audit sample (`data/audit_sample.csv`, 20 works from each of five periods, drawn 2026-12-14, none from the pilot) with the same definitions, without seeing the main labels, and with the first eight pages of the full text for the 19 works that have an open copy. It agreed with the main label on 88 of 100 (89% with an abstract, 88% without, 84% where it read the full text). Its empirical share was 62% against 61%. Ten of the twelve disagreements involve essays (`results/second_reader.json`). This is agreement between two models, not accuracy against people.
+
+**Rerun stability (pilot).** The same works labelled twice agreed 98.7% of the time with an abstract and 96% from the title alone.
+
+## Settings
+
+Every judgement call is a setting of `scripts/shares.py`, and `scripts/13_settings.py` reruns the shares under any combination from the stored labels, with no model calls. The README's table changes one setting at a time from the baseline. In short: the level in the 1980s ranges from 26% to 50% across settings, and the rise from the 1980s to the 2020s from 20 to 35 points. The two choices that move the level most are what counts as empirical (`definition`) and whether works without an abstract are kept (`sample`).
+
+## Limits
+
+- **The early gap.** Before about 1990 the shares sit 6 to 18 points under Hamermesh's counts and under Angrist et al.'s stated levels. Likely sources, none tested against human labels here: comments, notes and short pieces that Hamermesh's full-length count leaves out but this corpus keeps; works labelled from the title alone, which are most of the early record; and where the line between essay and research falls in early decades.
+- **Before 1950.** Most research articles in the core journals are labelled essays (96% in 1900 to 1919, 62% in 1940 to 1959), so the empirical share among the rest rests on few articles and on the essay boundary. The figure starts in 1950.
+- **No human labels on this corpus.** The checks are published counts at the level of shares, title-only tests and a second model. Agreement with people at the level of single papers is not measured.
+- **One model family.** Both readers are Claude models and may share blind spots.
+- **OpenAlex is not EconLit.** Coverage, types and abstracts differ, and change over time.
+
+## Not claimed
+
+- That any single paper's label is right.
+- That the essay boundary matches anyone else's: Angrist et al.'s classifier had three styles.
+- That the corrected shares are unbiased: the correction rests on the assumption stated above.
+- That this study is the first of its kind: a fuller search of related work (including Goldsmith-Pinkham's tracking of empirical methods and Garg and Fetzer's work on causal claims) is pending.
+
+## Cost
+
+Corpus $0.11 (OpenAlex). Labels: the v3 run $8.32, the v4 run about $8, the title-only tests about $3.60, the Opus second reader under $1. About $21 in all; a full rerun of the headline needs about $12.

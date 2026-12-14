@@ -1,72 +1,72 @@
 {
   "scarce=False period=(1900, 1979)": {
-    "n": {
+    "n_with_abstract": {
       "theoretical": 1718,
       "essay": 2179,
       "empirical": 1557,
       "econometric": 216,
       "not_research": 258
     },
-    "agreement": 0.7552294197031039
+    "agreement": 0.755
   },
   "scarce=False period=(2000, 2015)": {
-    "n": {
+    "n_with_abstract": {
       "empirical": 16335,
       "theoretical": 7719,
       "essay": 2779,
       "econometric": 1846,
       "not_research": 591
     },
-    "agreement": 0.8212504270584216
+    "agreement": 0.821
   },
   "scarce=False period=(1980, 1999)": {
-    "n": {
+    "n_with_abstract": {
       "theoretical": 8243,
       "empirical": 11027,
       "econometric": 1574,
       "essay": 3571,
       "not_research": 851
     },
-    "agreement": 0.7864719385735771
+    "agreement": 0.786
   },
   "scarce=False period=(2016, 2026)": {
-    "n": {
+    "n_with_abstract": {
       "theoretical": 4673,
       "empirical": 16014,
       "econometric": 1649,
       "essay": 1476,
       "not_research": 353
     },
-    "agreement": 0.8358369542727084
+    "agreement": 0.836
   },
   "scarce=True period=(2000, 2015)": {
-    "n": {
+    "n_with_abstract": {
       "empirical": 398,
       "theoretical": 308,
       "econometric": 42,
       "essay": 52,
       "not_research": 2
     },
-    "agreement": 0.8229426433915212
+    "agreement": 0.823
   },
   "scarce=True period=(2016, 2026)": {
-    "n": {
+    "n_with_abstract": {
       "theoretical": 1927,
       "empirical": 4642,
       "essay": 341,
       "econometric": 415,
       "not_research": 6
     },
-    "agreement": 0.8316737143636611
+    "agreement": 0.832
   },
   "scarce=True period=(1980, 1999)": {
-    "n": {
+    "n_with_abstract": {
       "empirical": 296,
       "theoretical": 685,
       "econometric": 74,
       "essay": 122,
       "not_research": 10
     },
-    "agreement": 0.8458298230834035
+    "agreement": 0.846
   }
 }

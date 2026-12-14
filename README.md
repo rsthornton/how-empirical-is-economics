@@ -1,0 +1,106 @@
+# How empirical is published economics?
+
+An open, rerunnable count of the share of published economics research that is empirical rather than theoretical, 1900 to 2026. Every article in 69 economics journals (221,206 works) is labelled by a language model from its title, journal, year, page count and abstract, and the labels are checked against published human counts.
+
+This extends Angrist, Azoulay, Ellison, Hill and Lu (2017), who measured the same thing for 1980 to 2015, to 2026 and, for eight core journals, back to 1900. Methods, checks and limits: [METHODS.md](METHODS.md). The plan written before the labels existed, and every change to it: [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md).
+
+![Empirical share of research articles, 1950 to 2024](results/figure_headline.png)
+
+## Findings
+
+1. **Empirical work is now about two thirds of published economics research.** Across the 67 journals with articles from 1980, the empirical share of research articles (theory, empirical and econometric methods; essays left out) rose from 40% in the 1980s to 67% in 2021 to 2026. In the eight core journals it rose from 37% to 72%.
+
+   | Years | 67-journal panel | Eight core journals |
+   |---|---|---|
+   | 1960 to 1979 | | 32% |
+   | 1980 to 1989 | 40% | 37% |
+   | 1990 to 1999 | 44% | 48% |
+   | 2000 to 2009 | 47% | 54% |
+   | 2010 to 2015 | 57% | 66% |
+   | 2016 to 2020 | 61% | 66% |
+   | 2021 to 2026 | 67% | 72% |
+
+2. **The rise holds under every judgement call; the level does not.** Ten alternative settings move the 1980s share from 26% to 50%, but the rise from the 1980s to the 2020s stays between 20 and 35 points. What counts as empirical, where essays go, how journals are weighted and how works without an abstract are handled each matter for the level. See [the settings table](#how-the-judgement-calls-move-the-result).
+
+3. **From 1993 the labels match human counts.** Against Hamermesh's hand classification of every full-length article in AER, JPE and QJE, this study's empirical share is within 4 points in 1993, 2003, 2011 and 2024.
+
+4. **Before about 1990 the series runs low.** In 1963, 1973 and 1983 it sits 6 to 18 points below Hamermesh's counts, and with Angrist et al.'s choices it starts below their stated levels. Neither a broader definition of empirical nor the title-only correction closed that gap. It is reported as a limit, not tuned away (METHODS, Limits).
+
+5. **Before 1960 most of what the core journals published was essays,** that is, argument with neither a formal model nor data analysis: 96% of research articles in 1900 to 1919 and 62% in 1940 to 1959. The share of empirical work among the rest rests on few articles, so the figure starts in 1950.
+
+## How the judgement calls move the result
+
+Each row changes one setting from the baseline (broad definition of empirical, essays left out, title-only correction on, articles unweighted, not-research rules on, all works, the 67-journal panel, AER Papers and Proceedings left out). The last row combines Angrist et al.'s own choices.
+
+| Change from the baseline | 1980 to 1989 | 1990 to 1999 | 2000 to 2009 | 2010 to 2015 | 2021 to 2026 | Rise, 1980s to 2020s |
+|---|---|---|---|---|---|---|
+| baseline | 40 | 44 | 47 | 57 | 67 | +27 |
+| definition=narrow † | 38 (-2) | 41 (-3) | 45 (-2) | 54 (-4) | 64 (-3) | +26 |
+| definition=data-only † | 26 (-14) | 29 (-14) | 35 (-12) | 44 (-14) | 52 (-15) | +27 |
+| essays=theory | 32 (-8) | 37 (-7) | 42 (-4) | 54 (-4) | 64 (-3) | +32 |
+| correction=off † | 38 (-2) | 41 (-2) | 45 (-2) | 54 (-3) | 65 (-2) | +27 |
+| weights=angrist | 32 (-8) | 43 (-1) | 48 (+1) | 61 (+4) | 66 (-1) | +34 |
+| rules=off | 39 (-1) | 44 (0) | 47 (0) | 57 (0) | 67 (0) | +28 |
+| sample=abstract-only † | 50 (+10) | 52 (+9) | 59 (+12) | 68 (+10) | 71 (+4) | +20 |
+| journals=core8 | 37 (-3) | 48 (+4) | 54 (+7) | 66 (+8) | 72 (+5) | +35 |
+| pp=in | 40 (0) | 44 (0) | 47 (0) | 58 (0) | 67 (0) | +27 |
+| Angrist et al.'s choices: essays=theory, weights=angrist, correction=off † | 28 (-12) | 37 (-7) | 44 (-2) | 56 (-2) | 63 (-4) | +35 |
+
+Empirical share of research articles, percent; in brackets, the change from the baseline in points. † No title-only correction: it is measured for the broad definition on the full sample only, so compare these rows with correction=off.
+
+What the rows say:
+- **Definition.** Requiring data analysis to be the main contribution (narrow) costs 2 to 4 points. Counting every paper that builds a formal model and fits it to data as theory (data-only) costs 12 to 15 points at every date: about 12% of research articles since 1980 do both. It is the largest single choice, and it shifts the level without changing the rise.
+- **Essays.** Counting essays as theory, as Angrist et al. did, lowers the early shares most, because essays were common then.
+- **Works without an abstract.** Keeping only works with an abstract raises the 1980s share by 10 points. Abstracts are missing mostly in 23 journals, largely Elsevier's, before 2016, and those journals are less empirical (labelled 32% empirical in 1980 to 2015, against 58% in the other journals), so this subset is not representative. The title-only correction adds 2 to 3 points.
+- **Weights.** Weighting journals by Angrist et al.'s importance weights lowers the 1980s and raises 2010 to 2015: the journals with the largest weights were less empirical than the average journal in the 1980s and more empirical by 2010 to 2015.
+- **Rules and AER Papers and Proceedings** change almost nothing.
+
+Any combination can be rerun in a few seconds with no model calls:
+
+```
+python3 scripts/13_settings.py --essays theory --weights angrist
+python3 scripts/13_settings.py --definition data-only --by year
+python3 scripts/13_settings.py --grid          # rewrites the table above
+python3 scripts/13_settings.py --help
+```
+
+## Reproducing
+
+Requires Python 3.11 or later, `pdftotext` (poppler) for the second reader, and `uv` for the figure. Labels come from the Anthropic Message Batches API.
+
+| Step | Script | Needs | Cost (Dec 2026) |
+|---|---|---|---|
+| Journals | `01_journals.py` | OpenAlex key | under $0.01 |
+| Corpus | `02_corpus.py` | OpenAlex key | $0.11 |
+| Audit sample | `03_audit_sample.py` | | |
+| Labels | `04_classify.py submit, status, fetch` | Anthropic key | about $8 |
+| Series | `06_series.py` | | |
+| Title-only test, 4,000 works | `07_title_test.py` | Anthropic key | $0.10 |
+| Hamermesh benchmark | `08_benchmarks.py` | | |
+| Title-only labels, all works with an abstract | `09_title_all.py` | Anthropic key | about $3.50 |
+| Second reader (Opus) | `10_second_reader.py` | Anthropic key | under $1 |
+| Corrected series | `11_correct.py` | | |
+| Figure | `uv run scripts/12_figure.py` | | |
+| Settings | `13_settings.py` | | |
+
+Keys are read from the environment or the macOS Keychain (`OPENALEX_API_KEY`, `ANTHROPIC_API_KEY`; see `scripts/lib.py`). By default the label scripts call a local proxy; set `ANTHROPIC_BASE=https://api.anthropic.com` to call Anthropic directly. `RUN=v3` selects the first, narrow-definition run.
+
+Everything from step `06` on runs from the committed data with no API calls. The corpus file with abstract text (`local/corpus_*.jsonl.gz`) is not committed, because abstracts belong to their publishers. Scripts that need it say so; `02_corpus.py` rebuilds it, though OpenAlex will have changed since the freeze date.
+
+## Layout
+
+```
+README.md, METHODS.md, ANALYSIS_PLAN.md
+data/      journals, corpus (no abstracts), raw model responses for every run, parsed labels
+results/   series, corrected series, benchmarks, title-only tests, second reader, settings grid, figure
+scripts/   numbered steps; lib.py (keys, OpenAlex), rules.py (not-research rules), shares.py (the share engine), prompt.txt
+pilot/     the runs that shaped the prompt, kept for the record and not used for validation
+```
+
+## References
+
+- Angrist, J., P. Azoulay, G. Ellison, R. Hill and S. F. Lu (2017). Economic research evolves: fields and styles. *American Economic Review: Papers and Proceedings* 107(5), 293 to 297.
+- Angrist, J., P. Azoulay, G. Ellison, R. Hill and S. F. Lu (2020). Inside job or deep impact? Extramural citations and the influence of economic scholarship. *Journal of Economic Literature* 58(1), 3 to 52. Online appendix, Table A2 (the journal list and weights).
+- Hamermesh, D. S. (2013). Six decades of top economics publishing: who and how? *Journal of Economic Literature* 51(1), 162 to 172.
+- Hamermesh, D. S. (2025). The demographic and research styles of economics writing. IZA Discussion Paper 17863. Figure 2 is the benchmark used here.
+- OpenAlex: Priem, J., H. Piwowar and R. Orr (2022). OpenAlex: a fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833.

@@ -1,0 +1,12 @@
+change,correction_applied,1980-1989,1990-1999,2000-2009,2010-2015,2021-2026,rise
+baseline,True,40.0,43.9,46.6,57.4,67.3,27.3
+definition=narrow,False,38.3,41.2,44.7,53.7,63.9,25.7
+definition=data-only,False,25.8,29.4,34.7,43.8,52.5,26.7
+essays=theory,True,32.2,36.9,42.5,53.9,64.5,32.3
+correction=off,False,38.4,41.4,45.1,54.5,65.3,26.9
+weights=angrist,True,32.1,42.6,48.0,61.3,66.1,34.0
+rules=off,True,39.3,43.5,46.6,57.3,67.3,28.0
+sample=abstract-only,False,50.2,52.5,58.8,67.8,70.8,20.5
+journals=core8,True,37.1,48.2,53.9,65.5,72.4,35.3
+pp=in,True,40.1,44.1,47.0,57.5,67.3,27.1
+"correction=off, essays=theory, weights=angrist (Angrist et al.'s choices)",False,28.1,37.1,44.1,55.7,63.1,35.0
