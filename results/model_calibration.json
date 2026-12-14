@@ -1,0 +1,226 @@
+{
+  "1900-1939|abstract": {
+    "n": 250,
+    "agreement": 0.768,
+    "empirical_haiku": 0.608,
+    "empirical_opus": 0.77,
+    "confusion": [
+      [
+        "haiku essay / opus empirical",
+        34
+      ],
+      [
+        "haiku essay / opus theoretical",
+        5
+      ],
+      [
+        "haiku essay / opus not_research",
+        5
+      ],
+      [
+        "haiku theoretical / opus essay",
+        5
+      ],
+      [
+        "haiku not_research / opus essay",
+        4
+      ]
+    ]
+  },
+  "1900-1939|title": {
+    "n": 250,
+    "agreement": 0.76,
+    "empirical_haiku": 0.44,
+    "empirical_opus": 0.675,
+    "confusion": [
+      [
+        "haiku essay / opus not_research",
+        23
+      ],
+      [
+        "haiku essay / opus empirical",
+        13
+      ],
+      [
+        "haiku not_research / opus essay",
+        6
+      ],
+      [
+        "haiku not_research / opus empirical",
+        5
+      ],
+      [
+        "haiku theoretical / opus essay",
+        4
+      ]
+    ]
+  },
+  "1940-1959|abstract": {
+    "n": 250,
+    "agreement": 0.8,
+    "empirical_haiku": 0.424,
+    "empirical_opus": 0.486,
+    "confusion": [
+      [
+        "haiku essay / opus empirical",
+        17
+      ],
+      [
+        "haiku essay / opus not_research",
+        11
+      ],
+      [
+        "haiku essay / opus theoretical",
+        6
+      ],
+      [
+        "haiku not_research / opus essay",
+        5
+      ],
+      [
+        "haiku theoretical / opus empirical",
+        2
+      ]
+    ]
+  },
+  "1940-1959|title": {
+    "n": 250,
+    "agreement": 0.712,
+    "empirical_haiku": 0.303,
+    "empirical_opus": 0.369,
+    "confusion": [
+      [
+        "haiku essay / opus not_research",
+        27
+      ],
+      [
+        "haiku essay / opus empirical",
+        13
+      ],
+      [
+        "haiku essay / opus theoretical",
+        9
+      ],
+      [
+        "haiku theoretical / opus not_research",
+        5
+      ],
+      [
+        "haiku not_research / opus essay",
+        5
+      ]
+    ]
+  },
+  "1960-1979|abstract": {
+    "n": 250,
+    "agreement": 0.768,
+    "empirical_haiku": 0.4,
+    "empirical_opus": 0.451,
+    "confusion": [
+      [
+        "haiku essay / opus theoretical",
+        9
+      ],
+      [
+        "haiku essay / opus empirical",
+        9
+      ],
+      [
+        "haiku theoretical / opus empirical",
+        8
+      ],
+      [
+        "haiku theoretical / opus econometric",
+        8
+      ],
+      [
+        "haiku essay / opus not_research",
+        8
+      ]
+    ]
+  },
+  "1960-1979|title": {
+    "n": 250,
+    "agreement": 0.72,
+    "empirical_haiku": 0.279,
+    "empirical_opus": 0.365,
+    "confusion": [
+      [
+        "haiku essay / opus not_research",
+        22
+      ],
+      [
+        "haiku essay / opus empirical",
+        15
+      ],
+      [
+        "haiku theoretical / opus empirical",
+        8
+      ],
+      [
+        "haiku essay / opus theoretical",
+        6
+      ],
+      [
+        "haiku empirical / opus not_research",
+        6
+      ]
+    ]
+  },
+  "1980-1989|abstract": {
+    "n": 250,
+    "agreement": 0.868,
+    "empirical_haiku": 0.505,
+    "empirical_opus": 0.529,
+    "confusion": [
+      [
+        "haiku essay / opus empirical",
+        12
+      ],
+      [
+        "haiku essay / opus theoretical",
+        5
+      ],
+      [
+        "haiku essay / opus not_research",
+        4
+      ],
+      [
+        "haiku theoretical / opus empirical",
+        4
+      ],
+      [
+        "haiku empirical / opus theoretical",
+        3
+      ]
+    ]
+  },
+  "1980-1989|title": {
+    "n": 250,
+    "agreement": 0.772,
+    "empirical_haiku": 0.271,
+    "empirical_opus": 0.353,
+    "confusion": [
+      [
+        "haiku essay / opus not_research",
+        13
+      ],
+      [
+        "haiku essay / opus theoretical",
+        11
+      ],
+      [
+        "haiku theoretical / opus empirical",
+        11
+      ],
+      [
+        "haiku essay / opus empirical",
+        10
+      ],
+      [
+        "haiku theoretical / opus not_research",
+        4
+      ]
+    ]
+  }
+}

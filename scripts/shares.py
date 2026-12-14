@@ -12,6 +12,10 @@ Settings (baseline first):
   sample      all | abstract-only
   journals    panel | core8 | top3   the full list from 1980, the eight core journals from 1900, or AER, JPE, QJE from 1900
   pp          out | in          AER Papers and Proceedings issues left out or kept
+  model       haiku | opus-calibrated
+              haiku: the main labels. opus-calibrated: before 1990, Haiku's counts unfolded through P(Haiku | Opus)
+              estimated on a random sample of 2,000 works (15_model_sample.py); replaces the title-only correction;
+              1990 on unchanged.
 """
 import collections, csv, gzip, json, math, re
 from lib import DATA
@@ -22,7 +26,7 @@ REPORT = [(1900, 1919), (1920, 1939), (1940, 1959), (1960, 1979), (1980, 1989), 
           (2000, 2009), (2010, 2015), (2016, 2020), (2021, 2026)]
 CHOICES = dict(definition=["broad", "narrow", "data-only"], essays=["out", "theory"], correction=["on", "off"],
                weights=["none", "angrist"], rules=["on", "off"], sample=["all", "abstract-only"],
-               journals=["panel", "core8", "top3"], pp=["out", "in"])
+               journals=["panel", "core8", "top3"], pp=["out", "in"], model=["haiku", "opus-calibrated"])
 BASELINE = {k: v[0] for k, v in CHOICES.items()}
 TOP3 = {"S23254222", "S95323914", "S203860005"}  # AER, JPE, QJE: the journals of Hamermesh's counts
 
@@ -74,7 +78,25 @@ def load():
         counts[stratum(L)][L["model"]][a] += 1
     M = {s: {a: {b: (cb[b][a] / sum(cb[b].values()) if sum(cb[b].values()) else float(a == b)) for b in STYLES} for a in STYLES}
          for s, cb in counts.items()}
-    return dict(rows=rows, v3=v3, weights=weights, scarce=scarce, stratum=stratum, M=M, counts=counts)
+    MM, mcounts = {}, collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    sample = DATA / "model_sample.csv"
+    if sample.exists() and (DATA / "model_sample_raw.jsonl.gz").exists():
+        S = {r["id"]: r["stratum"] for r in csv.DictReader(open(sample))}
+        for line in gzip.open(DATA / "model_sample_raw.jsonl.gz", "rt"):
+            r = json.loads(line); o = style_of(r); L = byid.get(r["custom_id"])
+            if o and L and L["model"]: mcounts[S[r["custom_id"]]][o][L["model"]] += 1  # stratum -> opus b -> haiku a
+        MM = {st: {a: {b: (cb[b][a] / sum(cb[b].values()) if sum(cb[b].values()) else float(a == b)) for b in STYLES}
+                   for a in STYLES} for st, cb in mcounts.items()}
+    return dict(rows=rows, v3=v3, weights=weights, scarce=scarce, stratum=stratum, M=M, counts=counts, MM=MM)
+
+
+MODEL_PERIODS = [(1900, 1939), (1940, 1959), (1960, 1979), (1980, 1989)]
+
+
+def model_stratum(r):
+    y = int(r["year"])
+    p = next((f"{a}-{b}" for a, b in MODEL_PERIODS if a <= y <= b), None)
+    return p and f"{p}|{'abstract' if r['has_abstract'] == 'True' else 'title'}"
 
 
 def label(D, r, cfg):
@@ -86,13 +108,15 @@ def label(D, r, cfg):
 
 
 def corrected(cfg):
-    return cfg["correction"] == "on" and cfg["definition"] == "broad" and cfg["sample"] == "all"
+    return cfg["correction"] == "on" and cfg["definition"] == "broad" and cfg["sample"] == "all" and cfg.get("model", "haiku") == "haiku"
 
 
 def compute(D, cfg, by="period"):
     """Empirical share by bucket under the settings cfg. Returns a list of dicts."""
     cfg = {**BASELINE, **cfg}
     corr = corrected(cfg)
+    calib = cfg["model"] == "opus-calibrated" and cfg["definition"] == "broad"
+    if calib and not D["MM"]: raise SystemExit("no model sample yet: run 15_model_sample.py")
     seen = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))  # bucket -> journal -> style
     nab = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(collections.Counter)))
     n = collections.Counter()
@@ -108,7 +132,10 @@ def compute(D, cfg, by="period"):
         b = y if by == "year" else next(f"{a}-{z}" for a, z in REPORT if a <= y <= z)
         n[b] += 1
         ruled = cfg["rules"] == "on" and r["rule"]
-        if corr and r["has_abstract"] == "False" and not ruled:
+        ms = model_stratum(r) if calib and not ruled else None
+        if ms and ms in D["MM"]:
+            nab[b][r["journal_id"]][("model", ms)][s] += 1
+        elif corr and r["has_abstract"] == "False" and not ruled:
             nab[b][r["journal_id"]][D["stratum"](r)][s] += 1
         else:
             seen[b][r["journal_id"]][s] += 1
@@ -119,7 +146,8 @@ def compute(D, cfg, by="period"):
             c = collections.Counter({k: float(v) for k, v in seen[b][j].items()})
             for st, o in nab[b][j].items():
                 m = sum(o.values())
-                p = unfold(o, D["M"][st]) if st in D["M"] else {k: o[k] / m for k in STYLES}
+                MX = D["MM"].get(st[1]) if st[0] == "model" else D["M"].get(st)
+                p = unfold(o, MX) if MX else {k: o[k] / m for k in STYLES}
                 for k in STYLES: c[k] += m * p[k]
             w = D["weights"].get(j, 0.0) if cfg["weights"] == "angrist" else 1.0
             for k in STYLES: tot[k] += w * c[k]

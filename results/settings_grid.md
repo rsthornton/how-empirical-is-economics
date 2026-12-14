@@ -10,6 +10,7 @@
 | sample=abstract-only † | 50 (+10) | 52 (+9) | 59 (+12) | 68 (+10) | 71 (+4) | +20 |
 | journals=core8 | 37 (-3) | 48 (+4) | 54 (+7) | 66 (+8) | 72 (+5) | +35 |
 | pp=in | 40 (0) | 44 (0) | 47 (0) | 58 (0) | 67 (0) | +27 |
+| model=opus-calibrated † | 43 (+3) | 41 (-2) | 45 (-2) | 54 (-3) | 65 (-2) | +22 |
 | correction=off, essays=theory, weights=angrist (Angrist et al.'s choices) † | 28 (-12) | 37 (-7) | 44 (-2) | 56 (-2) | 63 (-4) | +35 |
 
 Empirical share of research articles, percent; in brackets, the change from the baseline in points. † no title-only correction (it is measured for the broad definition on the full sample only); compare those rows with correction=off.

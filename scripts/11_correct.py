@@ -7,6 +7,8 @@ period, the title-only counts of works with no abstract are unfolded through the
 unfolding). Assumes the title says as much about style for works without an abstract as for works with one in the
 same stratum; not testable here.
 
+Also, when the Opus sample exists, the series calibrated to Opus before 1990 (shares.py, model=opus-calibrated).
+
 Out: results/corrected_by_period_v4.csv, results/corrected_by_year_v4.csv, results/title_confusion_v4.json
 """
 import csv, json
@@ -30,6 +32,9 @@ def main():
                         o = out.setdefault(r["bucket"], dict(series=series, bucket=r["bucket"], n=r["n"]))
                         o[f"{tag}_{name}"] = round(r["empirical"], 4)
                         o[f"{tag}_essay_share"] = round(r["essay_share"], 4)
+            if D["MM"]:
+                for r in compute(D, dict(journals=series, model="opus-calibrated"), by):
+                    out[r["bucket"]]["calibrated_empirical_headline"] = round(r["empirical"], 4)
             rows += list(out.values())
         with open(RESULTS / f"corrected_by_{by}_v4.csv", "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

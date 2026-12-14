@@ -59,6 +59,21 @@ Series are reported by year (the figure uses a five-year centred mean) and by pe
 
 It assumes that, within a stratum, a title says as much about style for a work without an abstract as for one with an abstract. That cannot be tested here, because the works without an abstract have no second label.
 
+## A stronger reader before 1990
+
+Before 1990 the labels rest more on titles and on the essay boundary, and a stronger model reads them differently (Limits). So Claude Opus 5.5 labelled a random sample of 2,000 works published before 1990, 250 in each of eight strata (1900 to 1939, 1940 to 1959, 1960 to 1979, 1980 to 1989, each split by abstract), with the same prompt and inputs as the main run (`scripts/15_model_sample.py`, design fixed in ANALYSIS_PLAN.md before it ran). Agreement with Haiku is 71% to 87% by stratum. Opus reads more work as empirical in every stratum: by 2 to 9 points of the empirical share from 1940, and by 16 to 23 points before 1940 (`results/model_calibration.json`).
+
+In each stratum the pairs give P(Haiku label | Opus label), and Haiku's counts are unfolded through it, as for the title-only correction (`model=opus-calibrated`). This estimates what Opus would have said with the same inputs; it does not add the information an abstract would. Each matrix rests on 250 pairs, so the calibrated shares carry sampling error of a few points that is not yet propagated. The headline stays with Haiku and the title-only correction; the calibrated series is the shaded range in the figure.
+
+| Years | Headline | Calibrated to Opus |
+|---|---|---|
+| Core journals, 1940 to 1959 | 31% | 46% |
+| Core journals, 1960 to 1979 | 32% | 41% |
+| Core journals, 1980 to 1989 | 37% | 40% |
+| Panel, 1980 to 1989 | 40% | 43% |
+
+Opus also labels fewer early works as essays (1900 to 1919: 78% of research articles against 96%), so before 1940 the calibrated empirical share rests on more articles but on a reader whose essay boundary differs from the main one.
+
 ## Checks
 
 **Published human counts (Hamermesh 2025).** Hamermesh hand-classified the full-length articles in AER, JPE and QJE in seven years (86 to 248 a year; addresses, comments, replies, rejoinders and notes left out; in 1963, 17 could not be assigned a type). His figure gives no table; values are read from the bars, to about 1.5 points. This study's labels for the same three journals, within a year either side, uncorrected, essays left out (`results/benchmark_hamermesh_v4.csv`):
@@ -90,7 +105,7 @@ Every judgement call is a setting of `scripts/shares.py`, and `scripts/13_settin
   2. *The essay category.* Relabelling every AER, JPE and QJE work in his seven years under his own scheme (five methods, plus "not a full-length article" and "cannot be assigned") puts this study's early essays almost all into "not full-length" or "cannot be assigned", not into empirical, and leaves Haiku's early shares as low as before (29%, 30%, 21%). Not the cause.
   3. *Labels from the title alone.* In 1973 works with an abstract come out at 40% (Haiku) and 41% (Opus), matching Hamermesh's 41%, while title-only works come out at 18% and 32%. In 1963 and 1983 the split does not line up the same way. A partial cause in some years; the title-only correction does not repair it, because it is estimated on works that have an abstract.
   4. *The model.* Under his scheme, Claude Opus 5.5 gives 37%, 36% and 30% where Haiku gives 29%, 30% and 21%: about half the gap. With an abstract, Opus gives 50% in 1963 and 41% in 1973, close to his counts, but 27.5% in 1983 against his 37.5%.
-  So the early level depends on the model and on whether an abstract exists, by about 10 points, and about 10 points in 1983 remain unexplained. The rise after 1990 does not depend on either. The main labels were not changed after these tests: rerunning the early decades with a stronger model is a choice to make on principle, not to fit the benchmark.
+  So the early level depends on the model and on whether an abstract exists, by about 10 points, and about 10 points in 1983 remain unexplained. The calibration to Opus (above) makes the model's part a reported range. The rise after 1990 does not depend on either. The main labels were not changed after these tests: rerunning the early decades with a stronger model is a choice to make on principle, not to fit the benchmark.
 - **Before 1950.** Most research articles in the core journals are labelled essays (96% in 1900 to 1919, 62% in 1940 to 1959), so the empirical share among the rest rests on few articles and on the essay boundary. The figure starts in 1950.
 - **No human labels on this corpus.** The checks are published counts at the level of shares, title-only tests and a second model. Agreement with people at the level of single papers is not measured.
 - **One model family.** Both readers are Claude models and may share blind spots.
