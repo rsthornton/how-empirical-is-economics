@@ -22,11 +22,11 @@ This extends Angrist, Azoulay, Ellison, Hill and Lu (2017), who measured the sam
 
 2. **The rise holds under every judgement call; the level does not.** Eleven alternative settings move the 1980s share from 26% to 50%, but the rise from the 1980s to the 2020s stays between 20 and 35 points. What counts as empirical, where essays go, how journals are weighted and how works without an abstract are handled each matter for the level. See [the settings table](#how-the-judgement-calls-move-the-result).
 
-3. **From 1993 the labels match human counts.** Against Hamermesh's hand classification of every full-length article in AER, JPE and QJE, this study's empirical share is within 4 points in 1993, 2003, 2011 and 2024.
+3. **From 1993 the labels match human counts.** Against Hamermesh's hand classification of every full-length article in AER, JPE and QJE, this study's empirical share is within 4 points in 1993, 2003, 2011 and 2024 (within 1.5 points in his exact years).
 
 4. **Before about 1990 the series runs low.** In 1963, 1973 and 1983 it sits 6 to 18 points below Hamermesh's counts, and with Angrist et al.'s choices it starts below their stated levels. Neither a broader definition of empirical nor the title-only correction closed that gap. Tests rule out short pieces and the essay category as causes; a stronger model (Claude Opus) closes about half the gap, and labels from the title alone explain part of it in some years. Labels calibrated to Opus are reported as a setting and drawn as the shaded range in the figure; the headline labels were not changed to fit. The tests and what remains unexplained are in METHODS, Limits.
 
-5. **Before 1960 most of what the core journals published was essays,** that is, argument with neither a formal model nor data analysis: 96% of research articles in 1900 to 1919 and 62% in 1940 to 1959. The share of empirical work among the rest rests on few articles, so the figure starts in 1950.
+5. **Before 1960 most of what the core journals published was essays,** that is, argument with neither a formal model nor data analysis: 96% of research articles in 1900 to 1919 and 62% in 1940 to 1959 (fewer by a stronger model's reading, 78% in 1900 to 1919). The share of empirical work among the rest rests on few articles and differs widely between readers, so the figure starts in 1950.
 
 ## How the judgement calls move the result
 
@@ -54,7 +54,7 @@ What the rows say:
 - **Essays.** Counting essays as theory, as Angrist et al. did, lowers the early shares most, because essays were common then.
 - **Works without an abstract.** Keeping only works with an abstract raises the 1980s share by 10 points. Abstracts are missing mostly in 23 journals, largely Elsevier's, before 2016, and those journals are less empirical (labelled 32% empirical in 1980 to 2015, against 58% in the other journals), so this subset is not representative. The title-only correction adds 2 to 3 points.
 - **Weights.** Weighting journals by Angrist et al.'s importance weights lowers the 1980s and raises 2010 to 2015: the journals with the largest weights were less empirical than the average journal in the 1980s and more empirical by 2010 to 2015.
-- **Model.** Calibrating the labels before 1990 to a stronger model (Claude Opus 5.5, read on a random sample of 2,000 works) raises the 1980s panel by 3 points and the core journals before 1980 by up to 9 (32% to 41% in 1960 to 1979). Opus reads more early work as empirical and less as essay. This row has no title-only correction after 1990, hence the small drops there.
+- **Model.** Calibrating the labels before 1990 to a stronger model (Claude Opus 5.5, read on a random sample of 2,000 works) raises the 1980s panel by 3 points and the core journals by 9 to 15 points in 1940 to 1979 (to 46% and 41%, with 95% intervals of 36% to 55% and 36% to 46% from the sample's size). Opus reads more early work as empirical and less as essay. Intervals in METHODS. This row has no title-only correction after 1990, hence the small drops there.
 - **Rules and AER Papers and Proceedings** change almost nothing.
 
 Any combination can be rerun in a few seconds with no model calls:
@@ -101,10 +101,13 @@ Requires Python 3.11 or later, `pdftotext` (poppler) for the second reader, and 
 | Corrected series | `11_correct.py` | | |
 | Figure | `uv run scripts/12_figure.py` | | |
 | Settings | `13_settings.py` | | |
+| Tests under Hamermesh's scheme | `14_hamermesh_scheme.py length, submit, status, fetch, score` | Anthropic key | about $3 |
+| Opus sample before 1990 | `15_model_sample.py draw, submit, status, fetch, score` | Anthropic key | about $8 |
+| Intervals for the calibration | `16_calibration_ci.py` | | |
 
 Keys are read from the environment or the macOS Keychain (`OPENALEX_API_KEY`, `ANTHROPIC_API_KEY`; see `scripts/lib.py`). By default the label scripts call a local proxy; set `ANTHROPIC_BASE=https://api.anthropic.com` to call Anthropic directly. `RUN=v3` selects the first, narrow-definition run.
 
-Everything from step `06` on runs from the committed data with no API calls. The corpus file with abstract text (`local/corpus_*.jsonl.gz`) is not committed, because abstracts belong to their publishers. Scripts that need it say so; `02_corpus.py` rebuilds it, though OpenAlex will have changed since the freeze date.
+Every step without a key in the table runs from the committed data with no API calls. The corpus file with abstract text (`local/corpus_*.jsonl.gz`) is not committed, because abstracts belong to their publishers. Scripts that need it say so; `02_corpus.py` rebuilds it, though OpenAlex will have changed since the freeze date.
 
 ## Layout
 
