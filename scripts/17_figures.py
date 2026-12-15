@@ -76,16 +76,16 @@ def fig1(D):
         bx, by = smooth(base, emp, start=start, end=1989)
         ax.fill_between(bx, by, cy, color=col, alpha=0.13, linewidth=0)
         ax.plot(x, y, color=col, linewidth=1.8, zorder=3)
-    x, y = series["panel"]; ax.text(x[-1] + 0.8, y[-1] - 1.5, "67-journal\npanel", color=INK, fontsize=7.5, va="center")
-    x, y = series["core8"]; ax.text(x[-1] + 0.8, y[-1] + 3, "Eight core\njournals", color=INK, fontsize=7.5, va="center")
+    x, y = series["panel"]; ax.text(x[-1] + 1.2, y[-1] - 2.5, "67-journal\npanel", color=PANEL_COL, fontsize=7.5, va="center", clip_on=False)
+    x, y = series["core8"]; ax.text(x[-1] + 1.2, y[-1] + 3.5, "Eight core\njournals", color=CORE_COL, fontsize=7.5, va="center", clip_on=False, fontweight="bold")
     hx, hy = zip(*HAM.items())
     ax.scatter(hx, hy, s=26, facecolor=SURF, edgecolor=INK, linewidth=1.1, zorder=4, label="Hamermesh (2025), hand counts, AER, JPE, QJE")
     ax.plot([1980, 1995], [50, 50], color=INK2, linewidth=2.4, solid_capstyle="butt", alpha=0.55, zorder=2)
     ax.plot([2013, 2015], [61, 61], color=INK2, linewidth=2.4, solid_capstyle="butt", alpha=0.55, zorder=2)
     ax.plot([], [], color=INK2, linewidth=2.4, alpha=0.55, label="Angrist et al. (2017), unweighted level as stated")
-    ax.fill_between([], [], [], color=INK2, alpha=0.2, label="Before 1990: shift if labels are calibrated to Claude Opus 5.5")
-    ax.set_xlim(1949, 2031); ax.set_ylim(0, 100); ax.set_xticks(range(1950, 2031, 10))
-    ax.set_ylabel("Empirical share of research articles (%)")
+    ax.fill_between([], [], [], color=CORE_COL, alpha=0.18, linewidth=0, label="Shaded, before 1990: shift if labels are calibrated to Claude Opus 5.5")
+    ax.set_xlim(1949, 2025); ax.set_ylim(0, 100); ax.set_xticks(range(1950, 2021, 10))
+    ax.set_ylabel("Empirical share of research articles (%)"); ax.set_xlabel("Year")
     ax.legend(frameon=False, loc="upper left", handlelength=1.6, borderaxespad=0.2)
     save(fig, "fig1_headline")
 
@@ -108,14 +108,20 @@ def fig2(D):
         ax.stackplot(xs, ys, colors=[col[s] for s in order], alpha=0.9, edgecolor=SURF, linewidth=1.0)
         ax.set_xlim(xs[0], xs[-1]); ax.set_ylim(0, 100)
         ax.set_title(lab, loc="left", color=INK, fontweight="bold", pad=4)
-        ax.spines["left"].set_visible(name == "core8")
+        ax.spines["left"].set_visible(name == "core8"); ax.set_xlabel("Year")
         if name == "core8":
             ax.set_ylabel("Share of research articles (%)")
             ax.set_xticks(range(1910, 2021, 20))
-            where = {"descriptive": 1925, "essay": 1925, "verbal": 1939, "theoretical": 1990, "empirical": 1985, "econometric": 1996}
+            where = {"descriptive": 1925, "essay": 1925, "verbal": 1925, "theoretical": 1990, "empirical": 1985, "econometric": 1996}
             for st, at in where.items():  # each label where its band is wide
                 i = xs.index(at); k = order.index(st)
-                ax.text(at, sum(y[i] for y in ys[:k]) + ys[k][i] / 2, names[st], fontsize=7, ha="center", va="center", fontweight="bold",
+                if st == "verbal":  # too narrow to hold its name: label in the open, with a leader line
+                    yv = sum(y[i] for y in ys[:k]) + ys[k][i] / 2
+                    ax.annotate(names[st], xy=(at, yv), xytext=(1919, 52), fontsize=7, fontweight="bold", color=INK, ha="center", va="center",
+                                arrowprops=dict(arrowstyle="-", color=INK, linewidth=0.7, shrinkA=6, shrinkB=0))
+                    ax.plot([at], [yv], marker="o", markersize=2.2, color=INK, zorder=5)
+                    continue
+                ax.text(at, sum(y[i] for y in ys[:k]) + ys[k][i] / 2, names[st], fontsize=7, ha="center", va="center", fontweight="bold", linespacing=0.95,
                         color=SURF if st in ("empirical", "theoretical", "econometric") else INK)
         else:
             ax.tick_params(axis="y", length=0); ax.set_xticks(range(1985, 2026, 10))
@@ -125,7 +131,7 @@ def fig2(D):
                     ax.text(1990, cum + y[i] / 2, names[st], color=SURF if st in ("empirical", "theoretical", "econometric") else INK,
                             fontsize=7, ha="center", va="center", fontweight="bold")
                 cum += y[i]
-    fig.text(0.5, -0.03, "Five-year centred means. Prose (discursive) work split by kind; not-research items left out; works without an abstract corrected for title-only labels.",
+    fig.text(0.5, -0.09, "Five-year centred means. Prose (discursive) work split by kind; not-research items left out; works without an abstract corrected for title-only labels.",
              ha="center", fontsize=6.8, color=INK2)
     save(fig, "fig2_composition")
 
