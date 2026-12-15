@@ -126,7 +126,7 @@ Every judgement call is a setting of `scripts/shares.py`, and `scripts/13_settin
   3. *Labels from the title alone.* In 1973 works with an abstract come out at 40% (Haiku) and 41% (Opus), matching Hamermesh's 41%, while title-only works come out at 18% and 32%. In 1963 and 1983 the split does not line up the same way. A partial cause in some years; the title-only correction does not repair it, because it is estimated on works that have an abstract.
   4. *The model.* Under his scheme, Claude Opus 5.5 gives 37%, 36% and 30% where Haiku gives 29%, 30% and 21%: about half the gap. With an abstract, Opus gives 50% in 1963 and 41% in 1973, close to his counts, but 27.5% in 1983 against his 37.5%.
   So the early level depends on the model and on whether an abstract exists, by about 10 points, and about 10 points in 1983 remain unexplained. The calibration to Opus (above) makes the model's part a reported range. The rise after 1990 does not depend on either. The headline labels were not changed after these tests, so that the benchmark is not used to fit them.
-- **Before 1950.** Most research articles in the core journals are labelled essays (96% in 1900 to 1919, 62% in 1940 to 1959), so the empirical share among the rest rests on few articles and on the essay boundary. The figure starts in 1950.
+- **Before 1950.** Most research articles in the core journals are labelled essays (96% in 1900 to 1919, 62% in 1940 to 1959), so the empirical share among the rest rests on few articles and on the essay boundary. Figure 1 starts in 1950.
 - **No human labels on this corpus.** The checks are published counts at the level of shares, title-only tests and a second model. Agreement with people at the level of single papers is not measured.
 - **One model family.** Both readers are Claude models and may share blind spots.
 - **OpenAlex is not EconLit.** Coverage, types and abstracts differ, and change over time.
@@ -141,4 +141,4 @@ Every judgement call is a setting of `scripts/shares.py`, and `scripts/13_settin
 
 ## Cost
 
-Corpus $0.11 (OpenAlex). Labels: the v3 run $8.32, the v4 run about $8, the title-only tests about $3.60, the Opus second reader under $1, the tests under Hamermesh's scheme about $3, the Opus sample before 1990 about $8. About $32 in all; a full rerun of the headline needs about $12, and of everything about $24.
+Corpus $0.11 (OpenAlex). Labels: the v3 run $8.32, the v4 run about $8, the title-only tests about $3.60, the Opus second reader under $1, the tests under Hamermesh's scheme about $3, the Opus sample before 1990 about $8, the essay kinds about $3. About $35 in all; a full rerun of the headline needs about $12, and of everything about $27.

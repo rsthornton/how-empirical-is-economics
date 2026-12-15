@@ -1,16 +1,26 @@
 # How empirical is published economics?
 
-An open, rerunnable count of the share of published economics research that is empirical rather than theoretical, 1900 to 2026. Every article in 69 economics journals (221,206 works) is labelled by a language model from its title, journal, year, page count and abstract, and the labels are checked against published human counts.
-
-This extends Angrist, Azoulay, Ellison, Hill and Lu (2017), who measured the same thing for 1980 to 2015, to 2026 and, for eight core journals, back to 1900. Methods, checks and limits: [METHODS.md](METHODS.md). The plan written before the labels existed, and every change to it: [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md).
+**About two thirds of it, today.** In 67 economics journals, the share of research articles built on their own analysis of data rose from 40% in the 1980s to 67% in 2021 to 2026. In the eight core journals that publish throughout, it was under a third in the 1960s and 1970s and is 72% now.
 
 ![Empirical share of research articles, 1950 to 2024](results/figures/fig1_headline.png)
 
 *Figure 1. Empirical share of research articles (essays and non-research items left out), five-year centred mean. Shading before 1990: how far the series moves when the labels are calibrated to a stronger model. Circles: Hamermesh's hand counts for AER, JPE and QJE. Bars: Angrist et al.'s unweighted levels as stated in their text.*
 
+**What this is.** A count of every article in 69 economics journals, 221,206 works from 1900 to 2026, each labelled by a language model from its title, journal, year, length and abstract, and checked against published hand counts. It extends Angrist, Azoulay, Ellison, Hill and Lu (2017), who measured the same thing for 1980 to 2015. Everything is open: the data, every model response, the code, and the plan written before any label existed.
+
+**Where to start.**
+
+| If you want to | Read or run |
+|---|---|
+| The results | [Findings](#findings) and [Figures](#figures), below |
+| How it was done, and its limits | [METHODS.md](METHODS.md) |
+| What was planned before the data, and every change since | [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md) |
+| How much the judgement calls matter | [The settings table](#how-the-judgement-calls-move-the-result) |
+| Rebuild every number and figure | `scripts/rebuild.sh` (no key, no network, two minutes); see [Reproducing](#reproducing) |
+
 ## Findings
 
-The styles sort articles by how they make their case. **Empirical** means the article's own statistical analysis of data; **theoretical** means a formal, mathematical model; **econometric** means new statistical method. Articles that argue in prose, whether verbal theory (Coase's "The Nature of the Firm") or description of facts without statistics, are **discursive (essays)**. The headline leaves them out; the settings count them as theory, or split them by kind.
+**What the words mean.** Articles are sorted by how they make their case, not by topic. **Empirical** means the article's own statistical analysis of data; **theoretical**, a formal mathematical model; **econometric**, new statistical method. Articles that argue in prose, whether theory in words (Coase's "The Nature of the Firm") or description of facts without statistics, are **discursive (essays)**. The headline leaves essays out; the settings count them as theory, or split them by kind.
 
 1. **Empirical work is now about two thirds of published economics research.** Across the 67 journals with articles from 1980, the empirical share of research articles (theory, empirical and econometric methods; essays left out) rose from 40% in the 1980s to 67% in 2021 to 2026. In the eight core journals it rose from 37% to 72%.
 
@@ -171,6 +181,10 @@ pilot/     the runs that shaped the prompt, kept for the record and not used for
 - Goldsmith-Pinkham, P. (2026). Tracking the credibility revolution across fields. arXiv:2405.20604; NBER Working Paper 35051.
 - Paldam, M. (2021). Methods used in economic research: an empirical study of trends and levels. *Economics* 15(1), 28 to 42.
 - OpenAlex: Priem, J., H. Piwowar and R. Orr (2022). OpenAlex: a fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833.
+
+## Citing
+
+Thornton, S. (2026). *How empirical is published economics?* Code and data, corpus frozen 2026-12-14. Please also cite Angrist et al. (2017, 2020), whose journal list and weights this uses, and OpenAlex.
 
 ## Licence
 
